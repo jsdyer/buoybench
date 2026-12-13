@@ -24,7 +24,7 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch()
+                browser = p.chromium.launch(executable_path=__import__("os").getenv("CHROME_BIN"))
                 page = browser.new_page(viewport={"width": 1280, "height": 1000})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
@@ -44,6 +44,19 @@ def main():
                 page.set_viewport_size({"width": 390, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                page.click('a[href="#waves"]')
+                page.locator('#wave-index').wait_for(timeout=4000)
+                page.select_option('#wave-buoy','4400258')
+                page.select_option('#wave-lead','12')
+                page.click('#wave-worst')
+                assert 'Buoy' in page.inner_text('#wave-read')
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                page.screenshot(path=str(screenshots / "wave.png"), full_page=True)
+                page.reload()
+                page.locator('#wave-index').wait_for(timeout=4000)
+                assert page.locator('#wave-buoy').input_value() == '4400258'
+                page.click('a[href="#observations"]')
+                page.locator('#station').wait_for(timeout=4000)
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: buoy comparison, metric selection, receipt download and mobile layout")

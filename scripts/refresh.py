@@ -162,5 +162,8 @@ def refresh(config_path=ROOT/'web/config.json',output=ROOT/'web/data/ledger.json
  output.parent.mkdir(parents=True,exist_ok=True);temp=output.with_suffix('.tmp');temp.write_text(json.dumps(ledger,ensure_ascii=False,separators=(',',':'))+'\n');temp.replace(output)
  (output.parent/'status.json').write_text(json.dumps({'retrieved_at':captured,'stations':len(c['stations']),'observations':len(observations),'forecasts':len(retained_forecasts)},indent=2)+'\n')
  print(f'Retained {len(observations)} observations, {len(retained_forecasts)} forecast editions; {new_count} new observations')
+ if output==ROOT/"web/data/ledger.json":
+  from waves import update
+  update(output.parent/"waves.json", ledger, c)
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--config',type=Path,default=ROOT/'web/config.json');p.add_argument('--output',type=Path,default=ROOT/'web/data/ledger.json');a=p.parse_args();refresh(a.config,a.output)

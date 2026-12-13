@@ -4,6 +4,7 @@ Compare real ECCC buoy observations in the Pacific and Atlantic, retain marine f
 
 <!-- coolcode:guide -->
 Choose a buoy, comparison buoy and dated capture. Wind is shown in knots, significant wave height in metres, and water temperature in °C; each plotted point is a source observation. Select a retained forecast edition to read what ECCC issued and inspect the later observations. Forecasts describe areas while buoys measure points, so this is a manual comparison rather than an accuracy score. First-run forecasts correctly show that later observations are still awaited. Save a receipt JSON to keep the record outside this tab.
+Open Wave accuracy. Pick La Have Bank and choose a forecast lead. Slide through the paired heights or find the largest miss. Compare 6 and 24 hours from initialization. This view uses individual ECMWF WAM model runs, separate from the ECCC area text.
 <!-- /coolcode:guide -->
 
 ## Use it
@@ -80,3 +81,11 @@ Public GitHub repositories can have scheduled workflows disabled after 60 days o
 
 This is an interim mitigation, not a scheduling guarantee: GitHub does not document active-workflow renewal as a permanent exemption, and scheduled runs can be delayed or dropped. A scheduler on our own Linux server is the planned independent trigger. The guard does not collect data, create dummy commits, or change source/check timestamps; successful collection and published data freshness still need monitoring.
 <!-- /schedule-reliability -->
+
+## [Wave accuracy](https://coolcode.ca/buoybench/#waves)
+
+The existing six-hour job also calls [Open-Meteo Single Runs](https://open-meteo.com/en/docs/single-runs-api) at the moored buoys in `web/config.json` with readings. The exact requested URLs and retrieval dates are in `web/data/waves.json`. Model `ecmwf_wam` at the selected sea cell, 00 and 12 UTC initializations, `wave_height` in metres at +6, +12 and +24 hours. These are archived forecasts. Initialization precedes public availability. Some captures, including the first backfill from November 2026, postdate verification. We retain individual runs and matched measurements beyond the rolling observation receipt. Missing model runs within the last three days are retried after a seven-hour release allowance. To extend this window manually use `python scripts/waves.py --days 7` against retained observations. No key is needed.
+
+Match station ID and target UTC hour to the nearest ECCC observation within ten minutes. A wave QA of 100 is required. Missing observations stay unscored. The newest revision wins ties at the same timestamp. Average absolute miss is the mean of absolute differences. Signed bias is model minus observed. The month is the forecast target month. No adjustment is made for local bathymetry, distance to grid centre or wave sampling period. The model comparison is independent of imported receipts. Forecast URLs may require continued provider archive availability. ECCC files may expire.
+
+Contains modified ECMWF information via [Open-Meteo](https://open-meteo.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source [ECMWF](https://www.ecmwf.int/en/forecasts/datasets/open-data). Data Source: Environment and Climate Change Canada, [MSC Datamart licence](https://eccc-msc.github.io/open-data/licence/readme_en/). This is historical comparison only.

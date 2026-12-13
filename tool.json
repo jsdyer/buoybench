@@ -1,7 +1,7 @@
 {
   "id": "buoybench",
   "title": "Buoy Bench",
-  "description": "Compare Canadian buoy observations and retained marine forecasts across time.",
+  "description": "Compare Canadian buoy observations with marine outlooks and see how close 6, 12 and 24 hour wave predictions came to measured heights.",
   "category": "places",
   "tags": [
     "buoys",
@@ -10,7 +10,9 @@
     "forecasts",
     "Canada",
     "British Columbia",
-    "Nova Scotia"
+    "Nova Scotia",
+    "wave model accuracy",
+    "ECMWF WAM"
   ],
   "icon": "map",
   "url": "/buoybench/",
@@ -19,7 +21,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "ECCC buoy observations and marine forecast editions, retained with separate observation, issue and capture times.",
+    "detail": "ECCC buoy observations and area outlooks, with ECMWF WAM point forecasts via Open-Meteo. Model run times and collection dates are distinct.",
     "cadence": "Every 6 hours",
     "probes": [
       {
