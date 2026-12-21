@@ -16,3 +16,26 @@ export function range(rows,key){const ns=rows.map(x=>metricValue(x,key)).filter(
 export function csv(rows){const headers=['station_id','observed_at','first_captured_at','mean_wind_kn','significant_wave_m','sea_temperature_c','air_temperature_c','station_pressure_hpa','source'];const quote=v=>{let text=String(v??'');if(typeof v==='string'&&/^[=+@\-\t\r]/.test(text))text="'"+text;return '"'+text.replaceAll('"','""')+'"';};return [headers,...rows.map(o=>[o.stationId,o.observedAt,o.capturedAt,...Object.keys(METRICS).map(k=>metricValue(o,k)),o.source])].map(r=>r.map(quote).join(',')).join('\r\n');}
 export function officialUrl(station){const n=station.id.length===7?station.id.slice(0,2)+station.id.slice(4):station.id;return 'https://weather.gc.ca/marine/weatherConditions-currentConditions_e.html?stationID='+encodeURIComponent(n);}
 export function sourceUrl(value){try{const u=new URL(value);return u.protocol==='https:'&&u.hostname==='dd.weather.gc.ca'&&!u.username&&!u.password?u.href:null;}catch{return null;}}
+
+// Only pair measurements with the same UTC instant. Preserve the original
+// records and links, even when one of the measured fields is missing.
+export function timeline(first, second, key) {
+  const rows = new Map();
+  for (const [i, list] of [first, second].entries()) {
+    for (const observation of list) {
+      const time = date(observation.observedAt);
+      if (!rows.has(time)) rows.set(time, {time, readings: [null, null]});
+      rows.get(time).readings[i] = observation;
+    }
+  }
+  const points = [...rows.values()].filter(point => point.readings.some(o => metricValue(o, key) !== null))
+    .sort((a, b) => a.time - b.time);
+  let lowest = -1, highest = -1;
+  points.forEach(({readings}, index) => {
+    const value = metricValue(readings[0], key);
+    if (value === null) return;
+    if (lowest < 0 || value < metricValue(points[lowest].readings[0], key)) lowest = index;
+    if (highest < 0 || value > metricValue(points[highest].readings[0], key)) highest = index;
+  });
+  return {points, lowest, highest};
+}

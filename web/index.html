@@ -3,7 +3,13 @@
 <link rel="canonical" href="https://coolcode.ca/buoybench/">
 <script type="module" src="./waves.mjs"></script></head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a><header class="top"><a href="https://coolcode.ca/">CoolCode.ca</a><span>CANADIAN MARINE OBSERVATIONS</span><a href="{{SOURCE_URL}}">Source &amp; guide</a></header>
-<main id="main"><section class="hero"><div><p class="eyebrow">Pacific to Atlantic</p><h1>Buoy <em>Bench.</em></h1><p class="intro">How closely did the marine forecast match the buoy?</p><p class="hero-note">Choose a buoy and a dated capture to compare measured wind, waves and water temperature with the forecast available at the time.</p></div><svg class="buoy" viewBox="0 0 310 240" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M15 177 Q48 153 80 177T145 177T210 177T275 177M15 194Q48 170 80 194T145 194T210 194T275 194M15 211Q48 187 80 211T145 211T210 211T275 211"/><path d="M130 165L143 94H168L180 165M141 112H171M138 133H175M155 94V49M145 66H166M130 165H180"/></g><path fill="#e37045" d="M119 159H191L179 179H131Z"/><path fill="#e37045" d="M143 94L155 73L168 94Z"/><circle fill="#e37045" cx="155" cy="43" r="5"/></svg></section>
+<main id="main"><section class="hero">
+ <div class="deck">
+  <p class="eyebrow">Pacific to Atlantic</p>
+  <h1>Buoy <em>Bench</em></h1>
+  <p class="intro">Compare wind, waves and water temperature at two buoys. Check what the marine forecast predicted.</p>
+ </div>
+</section>
 <nav class="modes" aria-label="Buoy Bench views"><a href="#observations">Buoy observations</a><a href="#waves">Wave accuracy</a></nav>
 <section id="waves" class="workspace" hidden>
  <p class="eyebrow">Atlantic and Pacific · Significant wave height</p>
@@ -32,10 +38,32 @@
  <p class="small">Contains modified <a href="https://www.ecmwf.int/en/forecasts/datasets/open-data">ECMWF</a> information from <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Measurements from Environment and Climate Change Canada. <a href="./data/waves.json">Download the forecast archive</a>.</p>
 </section>
 <div id="observations">
-<div class="strip"><span id="coverage">Loading the retained record…</span><span id="captured"></span></div>
 <section class="workspace" aria-label="Compare buoy observations"><div class="controls"><div><label for="station">Buoy to inspect</label><select id="station"></select></div><div><label for="compare">Compare with</label><select id="compare"></select></div><div><label for="capture">Dated capture</label><select id="capture"></select></div><div><label for="hours">Observation window</label><select id="hours"><option value="24">Last 24 hours in capture</option><option value="72">Last 3 days in capture</option><option value="168">Last 7 days in capture</option><option value="all">All retained observations</option></select></div></div>
+<div class="toolbar">
+ <button id="swap" disabled>Swap buoys</button>
+ <button id="earlier" disabled>Earlier capture</button>
+ <button id="later" disabled>Later capture</button>
+ <button id="latest" disabled>Latest capture</button>
+</div>
+<div class="strip"><span id="coverage">Loading the retained record…</span><span id="captured"></span></div>
 <p id="status" role="status" aria-live="polite">Loading source data.</p><div class="station-heading"><div><p class="eyebrow" id="station-id"></p><h2 id="station-name">At the buoy</h2><p id="station-detail"></p></div><a id="official" href="https://weather.gc.ca/marine/">Current official conditions</a></div><div class="metrics" id="metrics"></div>
-<div class="chart-panel"><div class="chart-head"><div><h3>Follow the observations</h3><p id="series-caption">Values belong to a point station, not an entire marine area.</p></div><div><label for="metric">Measurement</label><select id="metric"><option value="windKmh">Mean wind · knots</option><option value="waveM">Significant wave height · m</option><option value="waterC">Sea temperature · °C</option><option value="airC">Air temperature · °C</option><option value="pressureHpa">Station pressure · hPa</option></select></div></div><div id="legend" class="legend"></div><div id="chart"></div><p class="small">Each point is an actual source observation. Lines break at missing readings or gaps over three hours. Wind is a 10-minute mean; wave height is significant wave height over 20 minutes.</p></div>
+<div class="chart-panel"><div class="chart-head"><div><h3>Follow the observations</h3><p id="series-caption">Values belong to a point station, not an entire marine area.</p></div><div><label for="metric">Measurement</label><select id="metric"><option value="windKmh">Mean wind · knots</option><option value="waveM">Significant wave height · m</option><option value="waterC">Sea temperature · °C</option><option value="airC">Air temperature · °C</option><option value="pressureHpa">Station pressure · hPa</option></select></div></div><div id="legend" class="legend"></div><div id="chart"></div>
+<div id="inspect" hidden>
+ <div class="inspect-head">
+  <label for="instant">Inspect a reading</label>
+  <strong id="at"></strong>
+ </div>
+ <p class="hint">Tap the chart or slide through observation times (UTC).</p>
+ <input type="range" id="instant" min="0" max="0" value="0">
+ <div id="readings" role="status" aria-live="polite"></div>
+ <div class="toolbar">
+  <button id="prev-reading">Previous</button>
+  <button id="next-reading">Next</button>
+  <button id="lowest">Lowest</button>
+  <button id="highest">Highest</button>
+ </div>
+ <p id="extrema-note"></p>
+</div><p class="small">Each point is an actual source observation. Lines break at missing readings or gaps over three hours. Wind is a 10-minute mean; wave height is significant wave height over 20 minutes.</p></div>
 <div class="actions"><button id="save">Save receipt JSON</button><button id="export" class="secondary">Export observations CSV</button><label class="file-button" for="import">Import a saved receipt<input type="file" id="import" accept=".json,application/json"></label></div>
 </section>
 <section class="forecast-area" aria-labelledby="forecast-title"><div class="section-title"><div><p class="eyebrow">Forecasts, with a memory</p><h2 id="forecast-title">What was expected?</h2></div><div><label for="forecast">Retained forecast edition</label><select id="forecast"></select></div></div><p class="context">Marine forecasts cover an area. A buoy measures one point within or near that area. Read them together to investigate conditions; this is not an automated forecast accuracy score.</p><div class="forecast-grid"><article id="forecast-text" class="forecast-card"></article><aside class="outcome"><p class="eyebrow">Observed after we saved it</p><h3 id="outcome-title">Waiting for later observations</h3><div id="outcome"></div><p class="small">This only counts observations made after the forecast was first captured by Buoy Bench. A forecast retrieved after its issue time cannot establish what the app knew beforehand. Narrative periods remain as the provider wrote them.</p></aside></div></section>

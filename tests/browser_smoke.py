@@ -31,11 +31,26 @@ def main():
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
                 page.get_by_role("heading", name="Halibut Bank", exact=True).wait_for()
                 assert page.locator("#metrics .metric-card").count() == 4
+                last_capture = page.input_value("#capture")
+                if not page.is_disabled("#earlier"):
+                    page.click("#earlier")
+                    assert page.input_value("#capture") != last_capture
+                    page.click("#latest")
+                    assert page.input_value("#capture") == last_capture
+                page.click("#swap")
+                assert page.input_value("#station") == "4400258"
+                assert page.input_value("#compare") == "4600146"
+                page.click("#swap")
                 page.locator("#station").select_option("4400258")
                 assert page.locator("#station-name").inner_text() == "Halifax Harbour"
                 page.locator("#metric").select_option("waterC")
                 assert page.locator("#chart svg").count() == 1
                 assert "forecast" in page.locator("#forecast-text").inner_text().lower() or page.locator("#forecast-text h3").count() == 1
+                page.locator("#highest").click()
+                assert "Halifax Harbour" in page.inner_text("#readings")
+                assert page.locator("#readings a").first.get_attribute("href").startswith("https://dd.weather.gc.ca/")
+                page.locator("#instant").press("Home")
+                assert page.is_disabled("#prev-reading")
                 with page.expect_download() as download:
                     page.locator("#save").click()
                 assert download.value.suggested_filename == "buoybench-receipt.json"

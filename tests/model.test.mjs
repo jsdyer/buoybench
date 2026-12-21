@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {validateLedger,observationsAt,forecastsAt,afterCapture,metricValue,range,csv,officialUrl,sourceUrl} from '../web/model.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import {timeline,validateLedger,observationsAt,forecastsAt,afterCapture,metricValue,range,csv,officialUrl,sourceUrl} from '../web/model.mjs';
 const observation=(t,c,v,id='a')=>({id,latitude:49.34,longitude:-123.73,stationId:'4600146',observedAt:t,capturedAt:c,measurements:{windKmh:v,waveM:null,waterC:9,airC:7,pressureHpa:1000},source:'https://dd.weather.gc.ca/source.xml'});
 const first='2026-01-01T00:00:00Z',later='2026-01-01T12:00:00Z';
 const base=()=>({schema:'coolcode.buoybench.v1',capturedAt:later,stations:[{id:'4600146',name:'Halibut Bank',forecastId:'m0000028'}],observations:[observation(first,first,18.52)],forecasts:[],captures:[{capturedAt:first},{capturedAt:later}]});
@@ -12,3 +12,23 @@ test('provider links cannot contain executable URL schemes or alternate hosts',(
 test('CSV preserves null as blank and escapes quoted source text',()=>{const result=csv([observation(first,first,null)]);assert.ok(result.includes('mean_wind_kn'));assert.ok(result.includes('"","","9"'));});
 
 test('CSV neutralizes imported spreadsheet formulas',()=>{const o=observation(first,first,1);o.source='=HYPERLINK("x")';assert.ok(csv([o]).includes("'=HYPERLINK"));});
+
+test('timeline matches exact instants only, retains zero and ignores the second buoy for extremes', () => {
+ const a = observation(first, later, 0);
+ const b = observation(later, later, 2);
+ const c = observation('2026-01-01T00:00:00.000Z', later, 4);
+ const d = observation('2026-01-01T00:05:00Z', later, 8);
+ const {points, lowest, highest} = timeline([b, a], [c, d], 'windKmh');
+ assert.equal(lowest, 0);
+ assert.equal(highest, 2);
+ assert.deepEqual(points.map(p => p.readings), [[a,c], [null,d], [b,null]]);
+});
+
+test('timeline leaves the first buoy empty when only the comparison buoy has data', () => {
+ const a = observation(first, later, null), b = observation(first, later, 6);
+ const {points, lowest, highest} = timeline([a], [b], 'windKmh');
+ assert.equal(lowest, -1);
+ assert.equal(highest, -1);
+ assert.deepEqual(points[0].readings, [a,b]);
+ assert.deepEqual(timeline([a], [b], 'waveM').points, []);
+});
