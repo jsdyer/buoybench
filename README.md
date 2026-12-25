@@ -3,9 +3,40 @@
 Compare real ECCC buoy observations in the Pacific and Atlantic, retain marine forecast editions, and review observations made after an edition was saved. The public browser app runs from static files at https://coolcode.ca/buoybench/ and needs no account or API key.
 
 <!-- coolcode:guide -->
+At La Have Bank off Nova Scotia, two reports show 42.5 km/h winds from 282°. Significant wave height was 3.9 m in one report and 7.5 m in the other. Step back six hours, try a third day or check the original buoy reports.
 Choose a buoy, comparison buoy and dated capture. Wind is shown in knots, significant wave height in metres, and water temperature in °C; each plotted point is a source observation. Select a retained forecast edition to read what ECCC issued and inspect the later observations. Forecasts describe areas while buoys measure points, so this is a manual comparison rather than an accuracy score. First-run forecasts correctly show that later observations are still awaited. Save a receipt JSON to keep the record outside this tab.
 Open Wave accuracy. Pick La Have Bank and choose a forecast lead. Slide through the paired heights or find the largest miss. Compare 6 and 24 hours from initialization. This view uses individual ECMWF WAM model runs, separate from the ECCC area text.
 <!-- /coolcode:guide -->
+
+## Same wind speed. Same waves?
+
+[Two observations off Nova Scotia](https://coolcode.ca/buoybench/?sea=4400150.202612082305.202612171405#seas) from ECCC’s La Have Bank station 4400150 match at the published precision of the ten-minute wind speed **and** direction. Significant wave height is an average of the highest third of waves over the reporting interval. It can differ from the tallest wave.
+
+| UTC in December 2026 | Mean wind speed | From | Significant wave height | Wind six hours earlier |
+| --- | ---: | ---: | ---: | ---: |
+| Dec 8 at 23:05 | 42.5 km/h | 282° | 3.9 m | 46.4 km/h |
+| Dec 17 at 14:05 | 42.5 km/h | 282° | 7.5 m | 72.4 km/h |
+| Dec 24 at 22:05 | 42.5 km/h | 126° | 1.9 m | 40.0 km/h |
+
+Use **6 h earlier** or move the slider. The two clocks step back in parallel from their own matches. Wind duration, distance over water and swell from other places can matter. The records cannot assign a cause. [ECCC discusses wind waves and swell](https://www.canada.ca/en/environment-climate-change/services/science-technology/changing-climate-report-2026/cccr-chapter-7-en.html). The drawing scales the trough-to-crest span equally on both sides. Its spacing and appearance are illustrative.
+
+Try [a third day](https://coolcode.ca/buoybench/?sea=4400150.202612171405.202612242205#seas) or [two B.C. readings exactly 24 hours apart](https://coolcode.ca/buoybench/?sea=4600146.202612100405.202612110405#seas). Choose any of the four buoys, then narrow the matches to the same recorded direction or the same UTC clock time. Each option compares two distinct times at one buoy. The largest absolute height gaps appear first. Each observation can appear in many pairs. The 5,162 pairs are examples, not an independent sample of sea conditions.
+
+### Fixed edition and reproducibility
+
+The comparison is separate from the rolling 90-day ledger and from any imported receipt. Its snapshot stores 2,296 distinct station times from December 1–24, 2026 UTC. It uses the latest revision for each station and time in the [saved December 25 capture](https://github.com/jsdyer/buoybench/blob/f5211fe2e09b2b69c1e068949efe2a3317ffbd38/web/data/ledger.json). The browser accepts only pairs with matching source wind speed and both significant wave heights present. Each displayed field requires qa_summary 100. No interpolation or rounded knot values enter the pairing.
+
+The three fields are avg_wnd_spd_pst10mts (km/h), avg_wnd_dir_pst10mts (degrees) and avg_sig_wave_hgt_pst20mts (m). [ECCC](https://eccc-msc.github.io/open-data/msc-data/obs_station/readme_obs_insitu_swobdatamart_en/) may retire the original XML URLs. Each of the five featured times has its exact XML and the preceding six hourly files saved locally in web/data/swob. The December ledger remains the evidence for other times. ECCC attribution and licence below apply to these files too.
+
+To rebuild this fixed edition with the original ledger, use a clone containing the referenced commit. These steps run locally without changing the rolling archive.
+
+```sh
+git show f5211fe2e09b2b69c1e068949efe2a3317ffbd38:web/data/ledger.json > /tmp/buoybench-december-2026.json
+python3 scripts/pin_seas.py /tmp/buoybench-december-2026.json
+git diff --exit-code -- web/data/seas.json
+```
+
+The script reparses all 35 XML files against their ledger rows. For a future edition, retain the current links and source files, review field definitions and revision history, then add a separate edition with its own snapshot identifier and regression checks.
 
 ## Use it
 

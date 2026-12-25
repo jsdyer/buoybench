@@ -28,6 +28,36 @@ def main():
                 page = browser.new_page(viewport={"width": 1280, "height": 1000})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
+                home=f"http://127.0.0.1:{server.server_port}/example-tool/"
+                for width in (320,1100):
+                    page.set_viewport_size({"width":width,"height":910})
+                    page.goto(home+'?sea=4400150.202612082305.202612171405#seas')
+                    page.wait_for_selector('#sea-answer:not(:empty)')
+                    assert '3.6 m' in page.inner_text('#sea-answer')
+                    assert page.inner_text('#sea-wind-a')==page.inner_text('#sea-wind-b')
+                    assert page.locator('#seas svg').count()==2
+                    page.locator('#sea-earlier').press('Enter')
+                    assert '72.4 km/h' in page.inner_text('#sea-wind-b')
+                    assert '46.4 km/h' in page.inner_text('#sea-wind-a')
+                    page.reload()
+                    page.wait_for_selector('#sea-answer:not(:empty)')
+                    assert page.input_value('#sea-offset')=='-6'
+                    page.locator('#sea-offset').press('End')
+                    assert '3.6 m' in page.inner_text('#sea-answer')
+                    page.click('#sea-third')
+                    assert '5.6 m' in page.inner_text('#sea-answer')
+                    page.click('#sea-west')
+                    assert '1.1 m' in page.inner_text('#sea-answer')
+                    page.click('#sea-proof summary')
+                    assert page.locator('#sea-records a[href*="/swob/"]').count()==2
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    page.select_option('#sea-site','4400258')
+                    page.select_option('#sea-filter','direction')
+                    assert page.locator('#sea-pair option').count()==5
+                    page.select_option('#sea-filter','clock')
+                    assert page.locator('#sea-pair option').count()==52
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                page.set_viewport_size({"width":1280,"height":1000})
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
                 page.get_by_role("heading", name="Halibut Bank", exact=True).wait_for()
                 assert page.locator("#metrics .metric-card").count() == 4

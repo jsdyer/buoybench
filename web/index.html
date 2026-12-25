@@ -1,14 +1,63 @@
 <!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{DESCRIPTION}}"><title>Canadian Marine Buoy and Forecast Comparison · CoolCode</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}<meta name="application-name" content="{{TITLE}}">
 <link rel="canonical" href="https://coolcode.ca/buoybench/">
-<script type="module" src="./waves.mjs"></script></head>
+<link rel="stylesheet" href="./seas.css"><script type="module" src="./seas.mjs"></script><script type="module" src="./waves.mjs"></script></head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a><header class="top"><a href="https://coolcode.ca/">CoolCode.ca</a><span>CANADIAN MARINE OBSERVATIONS</span><a href="{{SOURCE_URL}}">Source &amp; guide</a></header>
 <main id="main"><section class="hero">
  <div class="deck">
   <p class="eyebrow">Pacific to Atlantic</p>
   <h1>Buoy <em>Bench</em></h1>
-  <p class="intro">Compare wind, waves and water temperature at two buoys. Check what the marine forecast predicted.</p>
+  <p class="intro">Compare wind, waves and water temperature at two buoys. Check what the marine forecast predicted. <a href="#seas">Compare two sea states</a>.</p>
  </div>
+</section>
+<p id="sea-error" role="status" hidden>The fixed comparison could not load. Try the separate buoy observations below.</p>
+<section id="seas" aria-labelledby="sea-heading" hidden>
+ <div class="sea-copy">
+  <p id="sea-location"></p>
+  <h2 id="sea-heading">Same wind speed. Same waves?</h2>
+  <p id="sea-match"></p>
+  <p id="sea-answer" role="status"></p>
+  <div class="sea-jumps">
+   <button id="sea-twin">Same direction</button>
+   <button id="sea-third">A third day</button>
+   <button id="sea-west">Same hour in B.C.</button>
+  </div>
+  <a id="sea-link" target="_blank" rel="noopener">Link to this moment</a>
+ </div>
+ <div class="sea-display">
+  <div class="sea-panels">
+   <div><time id="sea-time-a"></time><div id="sea-scene-a" class="sea-scene" aria-hidden="true"></div><strong id="sea-height-a"></strong><span id="sea-wind-a"></span></div>
+   <div><time id="sea-time-b"></time><div id="sea-scene-b" class="sea-scene" aria-hidden="true"></div><strong id="sea-height-b"></strong><span id="sea-wind-b"></span></div>
+  </div>
+  <p class="sea-key">Significant wave height · Same vertical scale</p>
+  <div class="sea-clock">
+   <button id="sea-earlier">6 h earlier</button>
+   <label for="sea-offset" id="sea-caption">Matched times</label>
+   <button id="sea-now">Back to match</button>
+  </div>
+  <input id="sea-offset" type="range" min="-6" max="0" step="1" value="0" aria-label="Hours relative to the matched observations">
+  <p id="sea-note">Local wind is only part of the story. Waves can keep travelling after the wind shifts. Rewind to see what each buoy report said six hours earlier.</p>
+ </div>
+ <div class="sea-picks">
+  <label>Buoy<select id="sea-site"></select></label>
+  <label>Match on<select id="sea-filter">
+   <option value="speed">Wind speed</option>
+   <option value="direction">Speed + direction</option>
+   <option value="clock">Speed + UTC clock time</option>
+  </select></label>
+  <label><span id="sea-count">Time pair</span><select id="sea-pair"></select></label>
+ </div>
+ <details id="sea-proof">
+  <summary>What is significant wave height? Check the readings</summary>
+  <p>Think of lining up the waves from smallest to largest and averaging the highest third. That gives a sense of the rougher waves. Individual waves can be taller. A yellow marker in each drawing shows the reported height from trough to crest. The shape, spacing, sky and buoy are illustrations. Both drawings use a common scale that may change between comparisons.</p>
+  <p>Each report ends at the time shown in UTC. Wind speed and direction cover 10 minutes. Significant wave height covers 20 minutes. This comparison uses the source speeds in km/h. The full explorer below converts wind speed to knots. The angle is the direction the wind came from. Dates and times are in UTC, so the local calendar day may differ.</p>
+  <div id="sea-records"></div>
+  <p id="sea-method"></p>
+  <p>The wind fields are avg_wnd_spd_pst10mts and avg_wnd_dir_pst10mts. Wave height uses avg_sig_wave_hgt_pst20mts.</p>
+  <p>We keep the newest revision in this edition and require the provider’s passing quality code 100 for each displayed field. Equal values match as reported. Differences smaller than the measurement precision can be hidden. The comparison can show earlier conditions at the buoy, but cannot tell us which winds produced the waves.</p>
+  <p>Data Source: Environment and Climate Change Canada. Contains information licenced under the <a href="https://eccc-msc.github.io/open-data/licence/readme_en/">Data Server End-use Licence of ECCC</a>. Independent historical comparison for learning only. See <a href="https://weather.gc.ca/marine/">official marine conditions</a> and <a href="https://www.canada.ca/en/environment-climate-change/services/science-technology/changing-climate-report-2026/cccr-chapter-7-en.html">how ocean waves form</a>.</p>
+  <p><a href="./data/seas.json" download>Download the fixed observations</a> · <a id="sea-receipt">Full archived ledger</a></p>
+ </details>
 </section>
 <nav class="modes" aria-label="Buoy Bench views"><a href="#observations">Buoy observations</a><a href="#waves">Wave accuracy</a></nav>
 <section id="waves" class="workspace" hidden>
