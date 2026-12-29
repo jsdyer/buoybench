@@ -32,6 +32,18 @@ class RefreshTests(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,'dated regular'):parse_forecast(b'<marineData><area>Test</area></marineData>',{'id':'m0000028'},'x','2026-01-01T00:00:00Z')
  def test_can_add_station_beyond_starter_list(self):
   c=json.loads((ROOT/'web/config.json').read_text());original=len(c['stations']);c['stations'].append({'id':'4600206','name':'La Perouse Bank','coast':'Pacific','forecastId':'','forecastLocation':''});self.assertEqual(len(validate_config(c)['stations']),original+1)
+ def test_slow_datamart_listing_recovers_without_restarting_pass(self):
+  from io import BytesIO
+  from urllib.error import URLError
+  failure=URLError(TimeoutError('timed out'))
+  with patch('refresh.urlopen',side_effect=[failure]*3+[BytesIO(b"ok")]) as request,patch('refresh.time.sleep') as wait:
+   self.assertEqual(fetch('https://dd.weather.gc.ca/test/'),b'ok')
+   self.assertEqual(request.call_count,4)
+   self.assertEqual([x.args[0] for x in wait.call_args_list],[5,25,60])
+  with patch('refresh.urlopen',side_effect=failure) as request,patch('refresh.time.sleep') as wait:
+   with self.assertRaises(URLError):fetch('https://dd.weather.gc.ca/test/')
+   self.assertEqual(request.call_count,4)
+   self.assertEqual(wait.call_count,3)
  def test_denial_or_rate_limit_is_not_retried(self):
   for code in [403,429]:
    with self.subTest(code=code),patch('refresh.urlopen',side_effect=HTTPError('https://dd.weather.gc.ca/x',code,'denied',{},None)) as request,patch('refresh.time.sleep') as wait:

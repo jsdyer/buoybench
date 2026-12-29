@@ -25,18 +25,18 @@ FIELDS={
 def now_iso():return datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00','Z')
 def fetch(url):
  if not url.startswith(BASE) and not url.startswith('https://api.weather.gc.ca/'):raise ValueError('Unexpected source host')
- for n in range(3):
+ for delay in (5,25,60,None):
   try:
    with urlopen(Request(url,headers={'User-Agent':'CoolCode-BuoyBench/1.0 (+https://github.com/jsdyer/buoybench)'}),timeout=35) as r:
     data=r.read(4_000_001)
     if len(data)>4_000_000:raise ValueError('Response is too large')
     return data
   except HTTPError as e:
-   if e.code<500:raise
-   if n==2:raise
-  except (OSError,TimeoutError):
-   if n==2:raise
-  time.sleep(n+1)
+   if e.code<500 or delay is None:raise
+  except OSError:
+   if delay is None:raise
+  print(f"Temporary ECCC download failure. Retrying in {delay} seconds.",flush=True)
+  time.sleep(delay)
 def listing(url,pattern):return sorted(set(re.findall('href="('+pattern+')"',fetch(url).decode('utf-8'))))
 def validate_config(c):
  stations=c.get('stations',[]);forecasts=c.get('forecasts',[])
