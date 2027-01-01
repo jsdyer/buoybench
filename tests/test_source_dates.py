@@ -26,6 +26,9 @@ class SourceDates(unittest.TestCase):
         self.assertEqual(record['issueTimeEvidence'], [dict(
             section='regularForecast', rawUtc='202612320000', local='202612312000',
             zone='AST', utcOffset='-4', resolvedUtc=record['issuedAt'])])
+        pacific = rollover('202612320430', '202612312130', '-7').replace(b'AST', b'PCT')
+        result = parse_forecast(pacific, AREA, 'pacific', '2027-01-01T07:41:52Z')
+        self.assertEqual(result['issuedAt'], '2027-01-01T04:30:00Z')
         # A valid republication with the same content remains one edition.
         clean = parse_forecast(rollover('202701010000'), AREA, 'later', 'later')
         self.assertEqual(clean['id'], record['id'])
