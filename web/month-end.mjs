@@ -18,7 +18,7 @@ function evidence(issue){
   return row;
 }
 
-function card(file){
+function card(file,copies){
   const item=document.createElement('article');
   const heading=file.area+' · '+(file.language==='fr'?'French':'English');
   const top=document.createElement('div');
@@ -31,7 +31,12 @@ function card(file){
     download.setAttribute('aria-label','Download XML for '+heading+' · '+links.name);
     top.append(download);
   }
-  item.append(top,...file.issues.map(evidence));
+  item.append(top);
+  if(links){
+    const time=stamp(links.name.slice(0,15).replace('T',''));
+    item.append(node('p','Filename time '+time+' UTC'+(copies.length?' · '+(1+copies.length)+' identical copies':'')));
+  }
+  item.append(...file.issues.map(evidence));
   const details=document.createElement('details');
   details.append(node('summary','Source and checksum'),
     node('p',file.areaId+' · Saved '+utc(file.savedAt)));
@@ -42,6 +47,18 @@ function card(file){
     const source=node('a',links.name);
     source.href=links.source;
     details.append(source,' (ECCC link may expire)');
+    for(const other of copies){
+      const alt=fileLinks(date.value,other);
+      if(!alt)continue;
+      const label=node('p','Identical copy · ');
+      const from=node('a',alt.name);
+      from.href=alt.source;
+      const save=node('a','Download this copy');
+      save.href=alt.href;
+      save.download=alt.name;
+      label.append(from,document.createElement('br'),save);
+      details.append(label);
+    }
   }else details.append('Source or download link could not be verified.');
   details.append(node('p','SHA-256 · '+file.sha256));
   item.append(details);
@@ -53,7 +70,7 @@ function render(){
   const view=report(month,area.value,language.value);
   $('month-summary').textContent=view.summary;
   $('month-check').textContent=view.detail;
-  $('month-files').replaceChildren(...view.files.map(card));
+  $('month-files').replaceChildren(...view.files.map(file=>card(file,view.copies.get(file))));
   if(!view.files.length){
     const message=month.files.length?'No files match these filters.':
       month.checked?'No invalid UTC dates found in the files checked so far.':

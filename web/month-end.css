@@ -9,8 +9,9 @@
 #month-files article{min-width:0;border:1px solid var(--line);border-radius:5px;background:#fffefa;padding:1rem 1.1rem .15rem}
 #month-files article>div{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;justify-content:space-between}
 #month-files h3{font:700 1.18rem Georgia,serif;margin:0}
-#month-files a[download]{padding:.7rem .85rem;font-size:.9rem;font-weight:700;color:white;background:var(--teal);border-radius:4px;text-decoration:none}
-#month-files a[download]:hover{text-decoration:underline}
+#month-files article>div a[download]{padding:.7rem .85rem;font-size:.9rem;font-weight:700;color:white;background:var(--teal);border-radius:4px;text-decoration:none}
+#month-files article>div a[download]:hover{text-decoration:underline}
+#month-files article>p{font-size:.85rem;margin:.5rem 0 0;color:#4e6870}
 #month-files dl{display:grid;grid-template-columns:minmax(8rem,.75fr) 1.25fr;gap:.4rem;margin:.8rem 0 0;padding:.8rem 0;border-block:1px solid var(--line);font-size:.92rem}
 #month-files dl+dl{border-top:0;margin-top:0}
 #month-files dt{color:#4e6870}

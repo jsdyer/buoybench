@@ -44,3 +44,12 @@ test('one shared filter for bilingual editions, ordered by the English name',()=
   assert.deepEqual([...areaNames(files).values()],['Lighthouse','Lurcher']);
   assert.deepEqual(report({files,checkedAt:'2027-01-01T03:00:00Z'}).files,[files[1],file,french]);
 });
+
+test('identical copies keep each original filename, different bytes stay separate',()=>{
+  const earlier={...file,source:file.source.replace('235135','235119')};
+  const different={...file,sha256:'e'.repeat(64),source:file.source.replace('235135','235115')};
+  const view=report({files:[file,different,earlier],checked:5,checkedAt:'2027-01-01T01:30:00Z'});
+  assert.deepEqual(view.files,[different,file]);
+  assert.deepEqual(view.copies.get(file),[earlier]);
+  assert.match(view.summary,/3 affected across 1 area · 2 distinct XMLs/);
+});

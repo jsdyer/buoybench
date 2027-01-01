@@ -32,9 +32,10 @@ def check_month_end(page, root):
                 issues=[dict(section='regularForecast', rawUtc='202702290000',
                              local='202702282000', zone='AST', utcOffset='-4',
                              resolvedUtc='2027-03-01T00:00:00Z')])
+    duplicate = dict(item, source=item['source'].replace('235135.005', '235119.636'))
     reports = [
         dict(month='2027-02', lastDay='2027-02-28', checkedAt='2027-03-01T08:00:00Z',
-             status='checking', checked=5, pending=1, files=[item]),
+             status='checking', checked=5, pending=1, files=[item,duplicate]),
         dict(month='2027-01', lastDay='2027-01-31', checkedAt='2027-02-02T00:00:00Z',
              status='complete', checked=42, pending=0, files=[]),
         dict(month='2026-12', lastDay='2026-12-31', checkedAt='2027-01-02T00:00:00Z',
@@ -43,17 +44,24 @@ def check_month_end(page, root):
     (archive / 'index.json').write_text(json.dumps(dict(months=reports)))
     page.set_viewport_size({'width': 320, 'height': 844})
     page.click('.modes a[href="#month-end"]')
-    page.locator('#month-files a[download]').wait_for(timeout=4000)
+    page.locator('#month-files article > div a[download]').wait_for(timeout=4000)
     assert not page.is_visible('#observations') and not page.is_visible('#waves')
     assert page.locator('.modes a[aria-current="page"]').get_attribute('href') == '#month-end'
+    assert page.locator('#month-files article').count()==1
+    assert '2 identical copies' in page.inner_text('#month-files')
+    assert '2027-02-28 23:51:35 UTC' in page.inner_text('#month-files')
     assert '2027-02-29 00:00' in page.inner_text('#month-files')
     assert '2027-03-01 00:00' in page.inner_text('#month-files')
     page.click('#month-files summary')
     assert digest in page.inner_text('#month-files')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     with page.expect_download() as saved:
-        page.click('#month-files a[download]')
+        page.click('#month-files article > div a[download]')
     assert saved.value.suggested_filename == name and saved.value.path().read_bytes() == original
+    with page.expect_download() as copy:
+        page.click('#month-files details a[download]')
+    assert copy.value.suggested_filename == duplicate['source'].split('/')[-1]
+    assert copy.value.path().read_bytes() == original
     page.select_option('#month-language','fr')
     assert 'No files match' in page.inner_text('#month-files')
     page.select_option('#month-date','2027-01')
@@ -63,7 +71,7 @@ def check_month_end(page, root):
     assert 'Partial coverage' in page.inner_text('#month-report')
     assert 'No invalid UTC dates' not in page.inner_text('#month-files')
     page.reload()
-    page.locator('#month-files a[download]').wait_for(timeout=4000)
+    page.locator('#month-files article > div a[download]').wait_for(timeout=4000)
     page.click('.modes a[href="#observations"]')
     page.locator('#station').wait_for(timeout=4000)
 

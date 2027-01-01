@@ -84,6 +84,8 @@ The first run after midnight UTC looks back at the previous evening. Through day
 
 On day 2 the collector rechecks the listings and marks coverage complete if every listed edition in scope was checked, all directories were readable and both languages were represented for each area. Gaps are retried through day 7 UTC and recorded in each month's `audit.json`. These checks describe the files available from ECCC during collection. An edition removed before collection could be missed.
 
+The checked and affected counts refer to source URLs. ECCC sometimes publishes the same bytes under multiple filenames. The archive groups these copies by area, language and SHA-256 digest, with each source and filename still available.
+
 A UTC day beyond the month's last day triggers a byte-for-byte save, even when a local conversion cannot be confirmed. Each entry records its source URL, original timestamp, any corroborating local time and offset, and SHA-256 digest. Git retains the files under `web/data/month-end/YYYY-MM/` outside the rolling 90-day ledger. The `.xml.txt` suffix serves them as plain text. **Download XML** restores the original filename without rewriting the contents.
 
 ## Expand or customize

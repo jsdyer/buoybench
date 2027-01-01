@@ -23,13 +23,27 @@ export function areaNames(files){
 
 export function report(month,area='',language=''){
   const names=areaNames(month.files);
-  const files=month.files.filter(f=>(!area||area===f.areaId)&&(!language||language===f.language))
+  // ECCC can publish identical bytes under several filenames. Keep each
+  // source and make the latest name the primary download for these bytes.
+  const groups=new Map();
+  for(const f of month.files){
+    const key=[f.areaId,f.language,f.sha256].join('/');
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(f);
+  }
+  const copies=new Map();
+  for(const list of groups.values()){
+    list.sort((a,b)=>b.source.localeCompare(a.source));
+    copies.set(list[0],list.slice(1));
+  }
+  const files=[...copies.keys()].filter(f=>(!area||area===f.areaId)&&(!language||language===f.language))
     .sort((a,b)=>names.get(a.areaId).localeCompare(names.get(b.areaId),'en')||
       a.language.localeCompare(b.language)||a.source.localeCompare(b.source));
-  const summary=`${count(month.checked,'XML file')} checked · ${month.files.length} affected across ${count(names.size,'area')}`;
+  const distinct=groups.size<month.files.length?' · '+count(groups.size,'distinct XML'):'';
+  const summary=`${count(month.checked,'XML file')} checked · ${month.files.length} affected across ${count(names.size,'area')}${distinct}`;
   const state=month.status==='checking'?'Check in progress':
     month.status==='complete'&&!month.pending?'Check complete':'Partial coverage';
   const pending=month.pending?` · ${count(month.pending,'coverage gap')}`:'';
   const shown=area||language?` · Showing ${count(files.length,'file')}`:'';
-  return {files,summary,detail:`${state}${pending} · Last check ${month.checkedAt.replace('T',' ').replace('Z',' UTC')}${shown}`};
+  return {files,copies,summary,detail:`${state}${pending} · Last check ${month.checkedAt.replace('T',' ').replace('Z',' UTC')}${shown}`};
 }
