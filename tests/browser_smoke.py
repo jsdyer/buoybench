@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import json
 import shutil
 import tempfile
 import threading
@@ -102,6 +103,28 @@ def main():
                 assert page.locator('#wave-buoy').input_value() == '4400258'
                 page.click('a[href="#observations"]')
                 page.locator('#station').wait_for(timeout=4000)
+                # An imported capture can include both a recovered UTC month
+                # rollover and another file skipped for an unresolvable date.
+                receipt = json.loads((ROOT / 'dist/data/ledger.json').read_text())
+                receipt['captures'][-1]['dateIssues'] = [
+                    {'action':'skipped', 'stationId':'4400150'},
+                    {'action':'skipped', 'areaId':'m0000046'},
+                ]
+                edition = next(f for f in reversed(receipt['forecasts']) if f['areaId']=='m0000046')
+                edition['issueTimeEvidence'] = [dict(section='regularForecast',
+                    rawUtc='202612320000',resolvedUtc='2027-01-01T00:00:00Z')]
+                test_file = Path(temporary) / 'test-receipt.json'
+                test_file.write_text(json.dumps(receipt))
+                page.set_input_files('#import',str(test_file))
+                page.wait_for_function("document.getElementById('status').textContent.includes('Imported receipt')")
+                page.select_option('#station','4400150')
+                page.select_option('#forecast',edition['id'])
+                assert 'invalid UTC date (202612320000)' in page.inner_text('#forecast-text')
+                assert 'skipped a forecast' in page.inner_text('#status')
+                assert 'omitted buoy readings' in page.inner_text('#status')
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                page.select_option('#station','4600146')
+                assert 'skipped a forecast' not in page.inner_text('#status')
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: buoy comparison, metric selection, receipt download and mobile layout")
