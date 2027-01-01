@@ -64,7 +64,7 @@
 <section id="month-end" class="workspace" aria-labelledby="month-title" hidden>
  <p class="eyebrow">Marine forecasts · ECCC</p>
  <h2 id="month-title">Month-end forecast archive</h2>
- <p>December 32? We save the original XML when a forecast’s UTC issue date runs past the last day of the month.</p>
+ <p><a href="#month-end?month=2026-11">November 31</a> and <a href="#month-end?month=2026-12">December 32</a> both appeared in marine forecasts. Check the dates in the original XML.</p>
  <div class="controls" id="month-filters" hidden>
   <label>Month ending<select id="month-date"></select></label>
   <label>Forecast area<select id="month-area"></select></label>
@@ -76,7 +76,8 @@
  </div>
  <details class="small">
   <summary>What do we check?</summary>
-  <p>We check English and French marine forecasts for 20 Atlantic areas and the Strait of Georgia from 21:00 UTC on the last day of the month to 12:00 UTC the next day. Coverage is limited to the editions we can retrieve.</p>
+  <p>Five saved English files from November 2026 show the same invalid date in the gale warning and the regular forecast. The files cover Halifax Harbour and Approaches and Southwestern Shore. They predate systematic checks.</p>
+  <p>Since December 2026 we check English and French marine forecasts for 20 Atlantic areas and the Strait of Georgia from 21:00 UTC on the last day of the month to 12:00 UTC the next day. Coverage is limited to the editions we can retrieve. <a id="month-audit">Check the selected month’s coverage</a>.</p>
   <p>Compare the UTC value in each file with the time calculated from its local stamp and offset. We group identical files by SHA-256 checksum and keep every original filename under Source and checksum. Source links can expire. <a href="./data/month-end/index.json">Download the index with SHA-256 checksums</a>.</p>
   <p>Data from Environment and Climate Change Canada under the <a href="https://eccc-msc.github.io/open-data/licence/readme_en/">ECCC Data Server End-use Licence</a>. For navigation, use <a href="https://weather.gc.ca/marine/">official forecasts</a>.</p>
  </details>

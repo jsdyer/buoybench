@@ -25,6 +25,16 @@ test('limits downloads to the selected month and the exact checksum and source',
     assert.equal(fileLinks('2026-12',{...file,...change}),null);
 });
 
+test('restores a saved filename without inventing an ECCC URL',()=>{
+  const sample={...file,source:name,origin:'saved-file'};
+  assert.deepEqual(fileLinks('2026-12',sample),{href:'./data/month-end/'+file.path,name,source:null});
+  assert.equal(fileLinks('2026-12',{...sample,source:'../'+name}),null);
+  assert.equal(fileLinks('2026-12',{...sample,source:file.source}),null);
+  assert.equal(fileLinks('2026-12',{...file,source:name}),null);
+  const view=report({status:'sample',checked:1,checkedAt:'2027-01-01T20:00:00Z',files:[sample]});
+  assert.match(view.detail,/Historical sample/);
+});
+
 test('coverage describes all checked files, even with filters, gaps and repeated areas',()=>{
   const month={checked:7,checkedAt:'2027-01-01T01:30:00Z',pending:1,status:'partial',
     files:[file,{...file,language:'fr'},{...file,area:'Halifax Harbour',areaId:'m0000022'}]};

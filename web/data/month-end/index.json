@@ -1849,6 +1849,176 @@
           ]
         }
       ]
+    },
+    {
+      "month": "2026-11",
+      "lastDay": "2026-11-30",
+      "checkedAt": "2027-01-01T20:54:55Z",
+      "status": "sample",
+      "checked": 5,
+      "pending": 40,
+      "files": [
+        {
+          "areaId": "m0000046",
+          "area": "Southwestern Shore",
+          "language": "en",
+          "domain": "atlantic",
+          "source": "20261130T235623.640Z_MSC_MarineWeather_m0000046_en.xml",
+          "sha256": "e4018dbd2d3405fce54a40b810a45bb51ebf3ac1dbb336e69b9fb72b8e0faafe",
+          "path": "2026-11/e4018dbd2d3405fce54a40b810a45bb51ebf3ac1dbb336e69b9fb72b8e0faafe.xml.txt",
+          "savedAt": "2027-01-01T20:54:55Z",
+          "issues": [
+            {
+              "section": "regularForecast",
+              "rawUtc": "202611310000",
+              "local": "202611302000",
+              "zone": "AST",
+              "utcOffset": "-4",
+              "resolvedUtc": "2026-12-01T00:00:00Z"
+            },
+            {
+              "section": "warning",
+              "event": "Gale warning",
+              "rawUtc": "202611310000",
+              "local": "202611302000",
+              "zone": "AST",
+              "utcOffset": "-4",
+              "resolvedUtc": "2026-12-01T00:00:00Z"
+            }
+          ],
+          "origin": "saved-file",
+          "xmlCreationUtc": "202611302356",
+          "zipMemberTime": "2026-11-30T20:02:00"
+        },
+        {
+          "areaId": "m0000046",
+          "area": "Southwestern Shore",
+          "language": "en",
+          "domain": "atlantic",
+          "source": "20261130T235630.911Z_MSC_MarineWeather_m0000046_en.xml",
+          "sha256": "e4018dbd2d3405fce54a40b810a45bb51ebf3ac1dbb336e69b9fb72b8e0faafe",
+          "path": "2026-11/e4018dbd2d3405fce54a40b810a45bb51ebf3ac1dbb336e69b9fb72b8e0faafe.xml.txt",
+          "savedAt": "2027-01-01T20:54:55Z",
+          "issues": [
+            {
+              "section": "regularForecast",
+              "rawUtc": "202611310000",
+              "local": "202611302000",
+              "zone": "AST",
+              "utcOffset": "-4",
+              "resolvedUtc": "2026-12-01T00:00:00Z"
+            },
+            {
+              "section": "warning",
+              "event": "Gale warning",
+              "rawUtc": "202611310000",
+              "local": "202611302000",
+              "zone": "AST",
+              "utcOffset": "-4",
+              "resolvedUtc": "2026-12-01T00:00:00Z"
+            }
+          ],
+          "origin": "saved-file",
+          "xmlCreationUtc": "202611302356",
+          "zipMemberTime": "2026-11-30T20:02:00"
+        },
+        {
+          "areaId": "m0000053",
+          "area": "Halifax Harbour and Approaches",
+          "language": "en",
+          "domain": "atlantic",
+          "source": "20261130T235313.597Z_MSC_MarineWeather_m0000053_en.xml",
+          "sha256": "d52ad829fb37633be3ee0fb3fdce995716359b486a0c8e4d4e5c3e38a2f31b54",
+          "path": "2026-11/d52ad829fb37633be3ee0fb3fdce995716359b486a0c8e4d4e5c3e38a2f31b54.xml.txt",
+          "savedAt": "2027-01-01T20:54:55Z",
+          "issues": [
+            {
+              "section": "regularForecast",
+              "rawUtc": "202611310000",
+              "local": "202611302000",
+              "zone": "AST",
+              "utcOffset": "-4",
+              "resolvedUtc": "2026-12-01T00:00:00Z"
+            },
+            {
+              "section": "warning",
+              "event": "Gale warning",
+              "rawUtc": "202611310000",
+              "local": "202611302000",
+              "zone": "AST",
+              "utcOffset": "-4",
+              "resolvedUtc": "2026-12-01T00:00:00Z"
+            }
+          ],
+          "origin": "saved-file",
+          "xmlCreationUtc": "202611302353",
+          "zipMemberTime": "2026-11-30T20:02:00"
+        },
+        {
+          "areaId": "m0000053",
+          "area": "Halifax Harbour and Approaches",
+          "language": "en",
+          "domain": "atlantic",
+          "source": "20261130T235633.643Z_MSC_MarineWeather_m0000053_en.xml",
+          "sha256": "55c24e1d7d7c57e8044d752889b296a246945af8c10d97e9318625b8f38e3c52",
+          "path": "2026-11/55c24e1d7d7c57e8044d752889b296a246945af8c10d97e9318625b8f38e3c52.xml.txt",
+          "savedAt": "2027-01-01T20:54:55Z",
+          "issues": [
+            {
+              "section": "regularForecast",
+              "rawUtc": "202611310000",
+              "local": "202611302000",
+              "zone": "AST",
+              "utcOffset": "-4",
+              "resolvedUtc": "2026-12-01T00:00:00Z"
+            },
+            {
+              "section": "warning",
+              "event": "Gale warning",
+              "rawUtc": "202611310000",
+              "local": "202611302000",
+              "zone": "AST",
+              "utcOffset": "-4",
+              "resolvedUtc": "2026-12-01T00:00:00Z"
+            }
+          ],
+          "origin": "saved-file",
+          "xmlCreationUtc": "202611302356",
+          "zipMemberTime": "2026-11-30T20:02:00"
+        },
+        {
+          "areaId": "m0000053",
+          "area": "Halifax Harbour and Approaches",
+          "language": "en",
+          "domain": "atlantic",
+          "source": "20261130T235640.916Z_MSC_MarineWeather_m0000053_en.xml",
+          "sha256": "55c24e1d7d7c57e8044d752889b296a246945af8c10d97e9318625b8f38e3c52",
+          "path": "2026-11/55c24e1d7d7c57e8044d752889b296a246945af8c10d97e9318625b8f38e3c52.xml.txt",
+          "savedAt": "2027-01-01T20:54:55Z",
+          "issues": [
+            {
+              "section": "regularForecast",
+              "rawUtc": "202611310000",
+              "local": "202611302000",
+              "zone": "AST",
+              "utcOffset": "-4",
+              "resolvedUtc": "2026-12-01T00:00:00Z"
+            },
+            {
+              "section": "warning",
+              "event": "Gale warning",
+              "rawUtc": "202611310000",
+              "local": "202611302000",
+              "zone": "AST",
+              "utcOffset": "-4",
+              "resolvedUtc": "2026-12-01T00:00:00Z"
+            }
+          ],
+          "origin": "saved-file",
+          "xmlCreationUtc": "202611302356",
+          "zipMemberTime": "2026-11-30T20:02:00"
+        }
+      ]
     }
   ]
 }

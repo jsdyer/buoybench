@@ -5,11 +5,15 @@ export function stamp(raw){
 }
 
 export function fileLinks(month,file){
-  const match=/^https:\/\/dd\.weather\.gc\.ca\/\d{8}\/WXO-DD\/marine_weather\/(atlantic|pacific)\/\d\d\/(\d{8}T\d{6}(?:\.\d+)?Z_MSC_MarineWeather_(m\d{7})_(en|fr)\.xml)$/.exec(file.source);
-  if(!match||match[1]!==file.domain||match[3]!==file.areaId||match[4]!==file.language)return null;
+  const saved=file.origin==='saved-file';
+  const url=/^https:\/\/dd\.weather\.gc\.ca\/\d{8}\/WXO-DD\/marine_weather\/(atlantic|pacific)\/\d\d\/([^/]+)$/.exec(file.source);
+  if(!saved&&(!url||url[1]!==file.domain))return null;
+  const name=saved?file.source:url[2];
+  const match=/^\d{8}T\d{6}(?:\.\d+)?Z_MSC_MarineWeather_(m\d{7})_(en|fr)\.xml$/.exec(name);
+  if(!match||match[1]!==file.areaId||match[2]!==file.language)return null;
   if(!/^\d{4}-\d\d$/.test(month)||!/^[a-f0-9]{64}$/.test(file.sha256)||
      file.path!==`${month}/${file.sha256}.xml.txt`)return null;
-  return {href:'./data/month-end/'+file.path,name:match[2],source:file.source};
+  return {href:'./data/month-end/'+file.path,name,source:saved?null:file.source};
 }
 
 const count=(n,label)=>`${n} ${label}${n===1?'':'s'}`;
@@ -41,9 +45,10 @@ export function report(month,area='',language=''){
       a.language.localeCompare(b.language)||a.source.localeCompare(b.source));
   const distinct=groups.size<month.files.length?' · '+count(groups.size,'distinct XML'):'';
   const summary=`${count(month.checked,'XML file')} checked · ${month.files.length} affected across ${count(names.size,'area')}${distinct}`;
-  const state=month.status==='checking'?'Check in progress':
+  const state=month.status==='sample'?'Historical sample · Only saved files available':
+    month.status==='checking'?'Check in progress':
     month.status==='complete'&&!month.pending?'Check complete':'Partial coverage';
-  const pending=month.pending?` · ${count(month.pending,'coverage gap')}`:'';
+  const pending=month.pending&&month.status!=='sample'?' · '+count(month.pending,'coverage gap'):'';
   const shown=area||language?` · Showing ${count(files.length,'file')}`:'';
   return {files,copies,summary,detail:`${state}${pending} · Last check ${month.checkedAt.replace('T',' ').replace('Z',' UTC')}${shown}`};
 }

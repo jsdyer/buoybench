@@ -22,7 +22,7 @@ AREAS = {
     'pacific': {'m0000028'},
 }
 PRODUCT = re.compile(r'[0-9]{8}T[0-9]{6}(?:\.[0-9]{1,6})?Z_MSC_MarineWeather_(m[0-9]{7})_(en|fr)\.xml')
-SECTIONS = ('regularForecast', 'waveForecast', 'extendedForecast')
+SECTIONS = ('regularForecast', 'waveForecast', 'extendedForecast', 'warnings/location/event')
 HOUR = timedelta(hours=1)
 DAY = timedelta(days=1)
 
@@ -71,7 +71,10 @@ def inspect_xml(raw: bytes, last_day: date):
                     e = local[0] if len(local) == 1 else ET.Element('dateTime')
                     evidence = dict(rawUtc=raw_utc, local=e.findtext('timeStamp'),
                                     zone=e.get('zone'), utcOffset=e.get('UTCOffset'), resolvedUtc=None)
-                issues.append(dict(section=tag, **evidence))
+                if tag == 'warnings/location/event':
+                    issues.append(dict(section='warning', event=section.get('name'), **evidence))
+                else:
+                    issues.append(dict(section=tag, **evidence))
     if not stamps or (malformed and not issues):
         raise ValueError('Missing or malformed UTC issue fields')
     return root.findtext('area'), issues
@@ -115,12 +118,20 @@ def write_json(path, value):
     temp.replace(path)
 
 
-def store_original(dest, last_day, url, raw, saved_at):
+def store_original(dest, last_day, url, raw, saved_at, *, saved_domain=None):
     """No XML reserialization, newline conversion, or invented issue dates."""
     area, issues = inspect_xml(raw, last_day)
     if not issues:
         return None
-    area_id, language = PRODUCT.fullmatch(url.rsplit('/', 1)[1]).groups()
+    # Earlier saved files have filenames but no verified download URLs.
+    if saved_domain is not None:
+        match = PRODUCT.fullmatch(url)
+        if not match or match[1] not in AREAS.get(saved_domain, set()):
+            raise ValueError('Unexpected saved marine product')
+        domain, area_id, language = saved_domain, *match.groups()
+    else:
+        area_id, language = PRODUCT.fullmatch(url.rsplit('/', 1)[1]).groups()
+        domain = url.split('/')[-3]
     digest = sha256(raw).hexdigest()
     relative = f'{last_day:%Y-%m}/{digest}.xml.txt'
     path = dest / relative
@@ -129,9 +140,11 @@ def store_original(dest, last_day, url, raw, saved_at):
         path.write_bytes(raw)
     if sha256(path.read_bytes()).hexdigest() != digest:
         raise RuntimeError(f'Archive integrity check failed for {relative}')
-    return dict(areaId=area_id, area=area, language=language,
-                domain=url.split('/')[-3], source=url, sha256=digest,
-                path=relative, savedAt=saved_at, issues=issues)
+    entry = dict(areaId=area_id, area=area, language=language, domain=domain,
+                 source=url, sha256=digest, path=relative, savedAt=saved_at, issues=issues)
+    if saved_domain is not None:
+        entry['origin'] = 'saved-file'
+    return entry
 
 
 def scan(dest: Path, now: datetime, fetch=download, areas=AREAS, *, samples=None, budget=360):
@@ -146,7 +159,7 @@ def scan(dest: Path, now: datetime, fetch=download, areas=AREAS, *, samples=None
     history = json.loads(index.read_text(encoding='utf-8'))['months'] if index.exists() else []
     months = {entry['month']: entry for entry in history}
     prior = months.get(month, {})
-    if prior.get('status') == 'complete':
+    if prior.get('status') in ('complete', 'sample'):
         return
     directory = dest / month
     directory.mkdir(parents=True, exist_ok=True)

@@ -71,9 +71,32 @@ def check_month_end(page, root):
     assert 'Partial coverage' in page.inner_text('#month-report')
     assert 'No invalid UTC dates' not in page.inner_text('#month-files')
     page.reload()
+    page.locator('#month-date').wait_for(timeout=4000)
+    assert page.input_value('#month-date')=='2026-12'
+    page.select_option('#month-date','2027-02')
     page.locator('#month-files article > div a[download]').wait_for(timeout=4000)
     page.click('.modes a[href="#observations"]')
     page.locator('#station').wait_for(timeout=4000)
+
+
+def check_saved_november(page, home):
+    for width in (320, 1100):
+        page.set_viewport_size({'width':width,'height':900})
+        page.goto(home+'#month-end?month=2026-11')
+        page.locator('#month-files article > div a[download]').first.wait_for(timeout=4000)
+        assert page.input_value('#month-date')=='2026-11'
+        assert 'Historical sample' in page.inner_text('#month-report')
+        assert '3 distinct XMLs' in page.inner_text('#month-report')
+        assert page.locator('#month-files article').count()==3
+        assert page.inner_text('#month-files').count('Gale warning')==3
+        assert page.inner_text('#month-files').count('2026-11-31 00:00')==6
+        assert page.inner_text('#month-files').count('2026-12-01 00:00')==6
+        assert page.locator('#month-files a[download]').count()==5
+        assert not page.locator('#month-files a[href^="http"]').count()
+        page.locator('#month-files summary').first.click()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.click('#month-end a[href="#month-end?month=2026-12"]')
+        page.wait_for_function("document.getElementById('month-date').value==='2026-12'")
 
 
 def main():
@@ -185,6 +208,11 @@ def main():
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 page.select_option('#station','4600146')
                 assert 'skipped a forecast' not in page.inner_text('#status')
+                # Isolate the published index from the synthetic replay's HTTP cache.
+                saved_page = browser.new_page()
+                saved_page.on("pageerror", lambda error: errors.append(str(error)))
+                check_saved_november(saved_page, home)
+                saved_page.close()
                 check_month_end(page, Path(temporary))
                 assert not errors, errors
                 browser.close()

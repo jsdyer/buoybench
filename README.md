@@ -6,6 +6,7 @@ Compare real ECCC buoy observations in the Pacific and Atlantic, retain marine f
 At La Have Bank off Nova Scotia, two reports show 42.5 km/h winds from 282°. Significant wave height was 3.9 m in one report and 7.5 m in the other. Step back six hours, try a third day or check the original buoy reports.
 Choose a buoy, comparison buoy and dated capture. Wind is shown in knots, significant wave height in metres, and water temperature in °C; each plotted point is a source observation. Select a retained forecast edition to read what ECCC issued and inspect the later observations. Forecasts describe areas while buoys measure points, so this is a manual comparison rather than an accuracy score. First-run forecasts correctly show that later observations are still awaited. Save a receipt JSON to keep the record outside this tab.
 Open Wave accuracy. Pick La Have Bank and choose a forecast lead. Slide through the paired heights or find the largest miss. Compare 6 and 24 hours from initialization. This view uses individual ECMWF WAM model runs, separate from the ECCC area text.
+Open Month-end XML to compare November 31 and December 32 in ECCC marine forecasts. Check the original issue time, local offset and UTC conversion, or download the unchanged XML. November is a five-file sample from two Atlantic areas.
 <!-- /coolcode:guide -->
 
 ## Same wind speed. Same waves?
@@ -78,15 +79,19 @@ Observations are provisional. Values with a provider `qa_summary` other than `10
 
 ## [Month-end XML archive](https://coolcode.ca/buoybench/#month-end)
 
-The regular six-hour refresh also inspects the UTC issue dates of regular, wave and extended forecasts. It follows the 21 areas in the December 2026 sample (20 Atlantic areas and the Strait of Georgia), in English and French. The [archive](web/data/month-end/index.json) starts with the 42 affected originals recovered from that sample. The November incident predates this archive.
+The regular six-hour refresh also inspects UTC issue dates in regular, wave and extended forecasts and embedded marine warnings. It follows the 21 areas in the [December 2026 check](https://coolcode.ca/buoybench/#month-end?month=2026-12) (20 Atlantic areas and the Strait of Georgia), in English and French.
+
+The [November 2026 sample](https://coolcode.ca/buoybench/#month-end?month=2026-11) predates systematic monitoring. Five saved English ECCC files cover Halifax Harbour and Approaches (three filenames) and Southwestern Shore (two). Every file says `202611310000` twice, once for a gale warning and once for the regular forecast. Both local stamps give 20:00 AST on November 30, which converts to 00:00 UTC on December 1. Two pairs of files are byte-identical. The two distinct Halifax XMLs differ only in the XML creation time fields.
+
+For this sample, the [index](web/data/month-end/index.json) and [audit](web/data/month-end/2026-11/audit.json) identify each source by its original filename. The ZIP contained no original URLs or confirmed retrieval times. Entries marked `origin: saved-file` retain XML creation times and ZIP member times (time zone unknown). Their `savedAt` and `checkedAt` mark import into this archive. The `sample` status keeps the 40 unobserved area/language pairs separate from active checks. These files cannot establish how common the problem was in November.
 
 The first run after midnight UTC looks back at the previous evening. Through day 1 it checks for new editions in the Datamart folders from 21:00 UTC on the final day through 11:59 UTC the following day, including superseded editions still listed. For February 28, 2027 this covers 17:00 AST on February 28 to just before 08:00 AST on March 1. A valid February 29 in a leap year is accepted.
 
 On day 2 the collector rechecks the listings and marks coverage complete if every listed edition in scope was checked, all directories were readable and both languages were represented for each area. Gaps are retried through day 7 UTC and recorded in each month's `audit.json`. These checks describe the files available from ECCC during collection. An edition removed before collection could be missed.
 
-The checked and affected counts refer to source URLs. ECCC sometimes publishes the same bytes under multiple filenames. The archive groups these copies by area, language and SHA-256 digest, with each source and filename still available.
+The checked and affected counts refer to source URLs for automated checks and to filenames for the November sample. ECCC sometimes publishes the same bytes under multiple filenames. The archive groups these copies by area, language and SHA-256 digest, with each source and filename still available.
 
-A UTC day beyond the month's last day triggers a byte-for-byte save, even when a local conversion cannot be confirmed. Each entry records its source URL, original timestamp, any corroborating local time and offset, and SHA-256 digest. Git retains the files under `web/data/month-end/YYYY-MM/` outside the rolling 90-day ledger. The `.xml.txt` suffix serves them as plain text. **Download XML** restores the original filename without rewriting the contents.
+A UTC day beyond the month's last day triggers a byte-for-byte save, even when a local conversion cannot be confirmed. Each automated entry records its source URL, original timestamp, any corroborating local time and offset, and SHA-256 digest. Git retains the files under `web/data/month-end/YYYY-MM/` outside the rolling 90-day ledger. The `.xml.txt` suffix serves them as plain text. **Download XML** restores the original filename without rewriting the contents.
 
 ## Expand or customize
 

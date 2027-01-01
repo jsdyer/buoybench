@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from month_end import inspect_xml, scan
+from month_end import inspect_xml, scan, store_original
 
 
 def forecast(utc='202702290000', local='202702282000', *, french=False,
@@ -74,6 +74,26 @@ class MonthEnd(unittest.TestCase):
         self.collect(2, 28, 20)
         self.collect(3, 8, 0)
         self.assertEqual(self.requests, [])
+
+    def test_warning_only_overflow_is_detected_and_preserved(self):
+        good = forecast('202703010000')
+        event = forecast(french=True, section='event').split(b'<event>')[1].split(b'</event>')[0]
+        warnings = (b'<warnings><location><event name="Vent">' + event +
+                    b'</event></location></warnings>')
+        raw = good.replace(b'</marineData>', warnings + b'</marineData>')
+        last = date(2027, 2, 28)
+        name = '20270228T235135.597Z_MSC_MarineWeather_m0000046_fr.xml'
+        saved = store_original(self.dest, last, name, raw, '2027-03-01T05:00:00Z',
+                               saved_domain='atlantic')
+        self.assertEqual((self.dest / saved['path']).read_bytes(), raw)
+        self.assertEqual(saved['origin'], 'saved-file')
+        self.assertEqual(len(saved['issues']), 1)
+        issue = saved['issues'][0]
+        self.assertEqual((issue['section'], issue['event'], issue['resolvedUtc']),
+                         ('warning', 'Vent', '2027-03-01T00:00:00Z'))
+        for source, domain in [('../' + name, 'atlantic'), (name, 'pacific')]:
+            with self.assertRaisesRegex(ValueError, 'Unexpected saved'):
+                store_original(self.dest, last, source, raw, saved['savedAt'], saved_domain=domain)
 
     def test_live_samples_are_scoped_to_the_window(self):
         prefix = 'https://dd.weather.gc.ca/{}/WXO-DD/marine_weather/atlantic/23/'
@@ -152,6 +172,36 @@ class MonthEnd(unittest.TestCase):
 
 
 class PublishedArchive(unittest.TestCase):
+    def test_november_sample_originals_and_repeat_refresh(self):
+        root = Path(__file__).resolve().parents[1] / 'web/data/month-end'
+        index = (root / 'index.json').read_bytes()
+        sample = next(m for m in json.loads(index)['months'] if m['month'] == '2026-11')
+        self.assertEqual((sample['status'], sample['checked'], len(sample['files'])), ('sample', 5, 5))
+        originals = {
+            '235313.597': 'd52ad829fb37633be3ee0fb3fdce995716359b486a0c8e4d4e5c3e38a2f31b54',
+            '235623.640': 'e4018dbd2d3405fce54a40b810a45bb51ebf3ac1dbb336e69b9fb72b8e0faafe',
+            '235630.911': 'e4018dbd2d3405fce54a40b810a45bb51ebf3ac1dbb336e69b9fb72b8e0faafe',
+            '235633.643': '55c24e1d7d7c57e8044d752889b296a246945af8c10d97e9318625b8f38e3c52',
+            '235640.916': '55c24e1d7d7c57e8044d752889b296a246945af8c10d97e9318625b8f38e3c52',
+        }
+        self.assertEqual(originals, {f['source'][9:19]:f['sha256'] for f in sample['files']})
+        for entry in sample['files']:
+            self.assertEqual(entry['origin'], 'saved-file')
+            self.assertEqual([i['section'] for i in entry['issues']], ['regularForecast', 'warning'])
+            self.assertEqual(entry['issues'][1]['event'], 'Gale warning')
+            for issue in entry['issues']:
+                self.assertEqual((issue['rawUtc'], issue['local'], issue['resolvedUtc']),
+                                 ('202611310000', '202611302000', '2026-12-01T00:00:00Z'))
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'index.json'
+            path.write_bytes(index)
+            scan(path.parent, datetime(2026,12,2,tzinfo=timezone.utc), self.fail)
+            self.assertEqual(path.read_bytes(), index)
+            def unavailable(url):
+                raise OSError('offline')
+            scan(path.parent, datetime(2027,3,2,tzinfo=timezone.utc), unavailable)
+            self.assertEqual(json.loads(path.read_bytes())['months'][1:], json.loads(index)['months'])
+
     def test_every_saved_file_matches_its_receipt(self):
         root = Path(__file__).resolve().parents[1] / 'web/data/month-end'
         months = json.loads((root / 'index.json').read_text(encoding='utf-8'))['months']

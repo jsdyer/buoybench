@@ -18,7 +18,7 @@
 #month-files dd{margin:0}
 #month-files dt:first-child,#month-files dd:nth-child(2){font-weight:700;color:var(--ink)}
 #month-files dd:nth-child(2),#month-files dd:nth-child(4){color:var(--rust)}
-#month-files details{font-size:.9rem}
+#month-files details{font-size:.9rem;overflow-wrap:anywhere}
 @media(max-width:965px){
  #month-files{grid-template-columns:1fr}
 }
