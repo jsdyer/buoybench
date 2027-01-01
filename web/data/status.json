@@ -1,19 +1,6 @@
 {
-  "retrieved_at": "2027-01-01T08:48:12Z",
+  "retrieved_at": "2027-01-01T14:23:16Z",
   "stations": 4,
-  "observations": 3864,
-  "forecasts": 464,
-  "dateIssues": [
-    {
-      "source": "https://dd.weather.gc.ca/20270101/WXO-DD/marine_weather/pacific/04/20270101T042825.534Z_MSC_MarineWeather_m0000028_en.xml",
-      "areaId": "m0000028",
-      "action": "local-offset",
-      "section": "regularForecast",
-      "rawUtc": "202612320430",
-      "local": "202612312130",
-      "zone": "PCT",
-      "utcOffset": "-7",
-      "resolvedUtc": "2027-01-01T04:30:00Z"
-    }
-  ]
+  "observations": 3888,
+  "forecasts": 467
 }

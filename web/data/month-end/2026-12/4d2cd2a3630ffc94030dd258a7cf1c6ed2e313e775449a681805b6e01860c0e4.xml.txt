@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<marineData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://dd.weather.gc.ca/marine_weather/schema/region.xsd">
+	<dateTime name="xmlCreation" zone="UTC" UTCOffset="0">
+		<year>2027</year>
+		<month name="janvier">01</month>
+		<day name="vendredi">01</day>
+		<hour>10</hour>
+		<minute>38</minute>
+		<timeStamp>202701011038</timeStamp>
+		<textSummary>vendredi 01 janvier 2027 10h38 UTC</textSummary>
+	</dateTime>
+	<dateTime name="xmlCreation" zone="HPC" UTCOffset="-7">
+		<year>2027</year>
+		<month name="janvier">01</month>
+		<day name="vendredi">01</day>
+		<hour>03</hour>
+		<minute>38</minute>
+		<timeStamp>202701010338</timeStamp>
+		<textSummary>vendredi 01 janvier 2027 03h38 HPC</textSummary>
+	</dateTime>
+	<area countryCode="CA" region="Côte Pacifique" subRegion="Bassin de Géorgie">détroit de Georgie</area>
+	<warnings/>
+	<regularForecast>
+		<dateTime name="Émis" zone="UTC" UTCOffset="0">
+			<year>2026</year>
+			<month name="décembre">12</month>
+			<day name="">32</day>
+			<hour>04</hour>
+			<minute>30</minute>
+			<timeStamp>202612320430</timeStamp>
+			<textSummary> 32 décembre 2026 04h30 UTC</textSummary>
+		</dateTime>
+		<dateTime name="Émis" zone="HPC" UTCOffset="-7">
+			<year>2026</year>
+			<month name="décembre">12</month>
+			<day name="jeudi">31</day>
+			<hour>21</hour>
+			<minute>30</minute>
+			<timeStamp>202612312130</timeStamp>
+			<textSummary>jeudi 31 décembre 2026 21h30 HPC</textSummary>
+		</dateTime>
+		<location name="Détroit de Georgie - au nord de Nanaimo">
+			<weatherCondition>
+				<periodOfCoverage>ce soir cette nuit et vendredi.</periodOfCoverage>
+				<wind>Vent du sud-est de 15 à 25 noeuds ce soir cette nuit et vendredi.</wind>
+				<weatherVisibility>Averses cessant au cours de la nuit.</weatherVisibility>
+				<airTemperature/>
+				<freezingSpray/>
+			</weatherCondition>
+			<statusStatement/>
+		</location>
+		<location name="Détroit de Georgie - au sud de Nanaimo">
+			<weatherCondition>
+				<periodOfCoverage>ce soir cette nuit et vendredi.</periodOfCoverage>
+				<wind>Vent d'est de 15 à 20 noeuds virant au sud-est de 15 à 25 tôt vendredi matin puis diminuant du sud-est à 5 à 15 tôt vendredi soir.</wind>
+				<weatherVisibility/>
+				<airTemperature/>
+				<freezingSpray/>
+			</weatherCondition>
+			<statusStatement/>
+		</location>
+	</regularForecast>
+	<extendedForecast>
+		<dateTime name="Émis" zone="UTC" UTCOffset="0">
+			<year>2026</year>
+			<month name="décembre">12</month>
+			<day name="jeudi">31</day>
+			<hour>23</hour>
+			<minute>00</minute>
+			<timeStamp>202612312300</timeStamp>
+			<textSummary>jeudi 31 décembre 2026 23h00 UTC</textSummary>
+		</dateTime>
+		<dateTime name="Émis" zone="HPC" UTCOffset="-7">
+			<year>2026</year>
+			<month name="décembre">12</month>
+			<day name="jeudi">31</day>
+			<hour>16</hour>
+			<minute>00</minute>
+			<timeStamp>202612311600</timeStamp>
+			<textSummary>jeudi 31 décembre 2026 16h00 HPC</textSummary>
+		</dateTime>
+		<location>
+			<weatherCondition>
+				<forecastPeriod name="Samedi">Vent variable de 5 à 15 noeuds devenant d'est à  10 le matin puis augmentant du sud-est à 15 à 25 en après-midi.</forecastPeriod>
+				<forecastPeriod name="Dimanche">Vent du sud-est de 20 à 30 noeuds diminuant  du sud-est à 10 à 20 en fin de journée.</forecastPeriod>
+				<forecastPeriod name="Lundi">Vent du sud-est de 10 à 20 noeuds augmentant du  sud-est à 20 à 30.</forecastPeriod>
+			</weatherCondition>
+			<statusStatement/>
+		</location>
+	</extendedForecast>
+	<waveForecast/>
+</marineData>

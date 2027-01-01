@@ -3,9 +3,9 @@
     {
       "month": "2026-12",
       "lastDay": "2026-12-31",
-      "checkedAt": "2027-01-01T08:48:12Z",
+      "checkedAt": "2027-01-01T14:23:16Z",
       "status": "checking",
-      "checked": 256,
+      "checked": 332,
       "pending": 0,
       "files": [
         {
@@ -570,6 +570,46 @@
         },
         {
           "areaId": "m0000028",
+          "area": "Strait of Georgia",
+          "language": "en",
+          "domain": "pacific",
+          "source": "https://dd.weather.gc.ca/20270101/WXO-DD/marine_weather/pacific/10/20270101T103821.868Z_MSC_MarineWeather_m0000028_en.xml",
+          "sha256": "e41cc04a7624bae607c5a0b855414d2d59ecc4fad3a0fea2e12a7dafe4e069b2",
+          "path": "2026-12/e41cc04a7624bae607c5a0b855414d2d59ecc4fad3a0fea2e12a7dafe4e069b2.xml.txt",
+          "savedAt": "2027-01-01T14:23:16Z",
+          "issues": [
+            {
+              "section": "regularForecast",
+              "rawUtc": "202612320430",
+              "local": "202612312130",
+              "zone": "PCT",
+              "utcOffset": "-7",
+              "resolvedUtc": "2027-01-01T04:30:00Z"
+            }
+          ]
+        },
+        {
+          "areaId": "m0000028",
+          "area": "Strait of Georgia",
+          "language": "en",
+          "domain": "pacific",
+          "source": "https://dd.weather.gc.ca/20270101/WXO-DD/marine_weather/pacific/10/20270101T103827.311Z_MSC_MarineWeather_m0000028_en.xml",
+          "sha256": "e41cc04a7624bae607c5a0b855414d2d59ecc4fad3a0fea2e12a7dafe4e069b2",
+          "path": "2026-12/e41cc04a7624bae607c5a0b855414d2d59ecc4fad3a0fea2e12a7dafe4e069b2.xml.txt",
+          "savedAt": "2027-01-01T14:23:16Z",
+          "issues": [
+            {
+              "section": "regularForecast",
+              "rawUtc": "202612320430",
+              "local": "202612312130",
+              "zone": "PCT",
+              "utcOffset": "-7",
+              "resolvedUtc": "2027-01-01T04:30:00Z"
+            }
+          ]
+        },
+        {
+          "areaId": "m0000028",
           "area": "détroit de Georgie",
           "language": "fr",
           "domain": "pacific",
@@ -637,6 +677,46 @@
           "sha256": "3687663c96b3fb4b05ad9c98ccb11752cb9fe6d2e50f7da0b0f12ac468c335b4",
           "path": "2026-12/3687663c96b3fb4b05ad9c98ccb11752cb9fe6d2e50f7da0b0f12ac468c335b4.xml.txt",
           "savedAt": "2027-01-01T08:45:09Z",
+          "issues": [
+            {
+              "section": "regularForecast",
+              "rawUtc": "202612320430",
+              "local": "202612312130",
+              "zone": "HPC",
+              "utcOffset": "-7",
+              "resolvedUtc": "2027-01-01T04:30:00Z"
+            }
+          ]
+        },
+        {
+          "areaId": "m0000028",
+          "area": "détroit de Georgie",
+          "language": "fr",
+          "domain": "pacific",
+          "source": "https://dd.weather.gc.ca/20270101/WXO-DD/marine_weather/pacific/10/20270101T103821.874Z_MSC_MarineWeather_m0000028_fr.xml",
+          "sha256": "4d2cd2a3630ffc94030dd258a7cf1c6ed2e313e775449a681805b6e01860c0e4",
+          "path": "2026-12/4d2cd2a3630ffc94030dd258a7cf1c6ed2e313e775449a681805b6e01860c0e4.xml.txt",
+          "savedAt": "2027-01-01T14:23:16Z",
+          "issues": [
+            {
+              "section": "regularForecast",
+              "rawUtc": "202612320430",
+              "local": "202612312130",
+              "zone": "HPC",
+              "utcOffset": "-7",
+              "resolvedUtc": "2027-01-01T04:30:00Z"
+            }
+          ]
+        },
+        {
+          "areaId": "m0000028",
+          "area": "détroit de Georgie",
+          "language": "fr",
+          "domain": "pacific",
+          "source": "https://dd.weather.gc.ca/20270101/WXO-DD/marine_weather/pacific/10/20270101T103827.316Z_MSC_MarineWeather_m0000028_fr.xml",
+          "sha256": "4d2cd2a3630ffc94030dd258a7cf1c6ed2e313e775449a681805b6e01860c0e4",
+          "path": "2026-12/4d2cd2a3630ffc94030dd258a7cf1c6ed2e313e775449a681805b6e01860c0e4.xml.txt",
+          "savedAt": "2027-01-01T14:23:16Z",
           "issues": [
             {
               "section": "regularForecast",
