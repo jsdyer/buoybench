@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<marineData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://dd.weather.gc.ca/marine_weather/schema/region.xsd">
+	<dateTime name="xmlCreation" zone="UTC" UTCOffset="0">
+		<year>2026</year>
+		<month name="décembre">12</month>
+		<day name="jeudi">31</day>
+		<hour>23</hour>
+		<minute>51</minute>
+		<timeStamp>202612312351</timeStamp>
+		<textSummary>jeudi 31 décembre 2026 23h51 UTC</textSummary>
+	</dateTime>
+	<dateTime name="xmlCreation" zone="HNA" UTCOffset="-4">
+		<year>2026</year>
+		<month name="décembre">12</month>
+		<day name="jeudi">31</day>
+		<hour>19</hour>
+		<minute>51</minute>
+		<timeStamp>202612311951</timeStamp>
+		<textSummary>jeudi 31 décembre 2026 19h51 HNA</textSummary>
+	</dateTime>
+	<area countryCode="CA" region="Côte Atlantique" subRegion="Maritimes">Fundy</area>
+	<warnings/>
+	<regularForecast>
+		<dateTime name="Émis" zone="UTC" UTCOffset="0">
+			<year>2026</year>
+			<month name="décembre">12</month>
+			<day name="">32</day>
+			<hour>00</hour>
+			<minute>00</minute>
+			<timeStamp>202612320000</timeStamp>
+			<textSummary> 32 décembre 2026 00h00 UTC</textSummary>
+		</dateTime>
+		<dateTime name="Émis" zone="HNA" UTCOffset="-4">
+			<year>2026</year>
+			<month name="décembre">12</month>
+			<day name="jeudi">31</day>
+			<hour>20</hour>
+			<minute>00</minute>
+			<timeStamp>202612312000</timeStamp>
+			<textSummary>jeudi 31 décembre 2026 20h00 HNA</textSummary>
+		</dateTime>
+		<location>
+			<weatherCondition>
+				<periodOfCoverage>ce soir cette nuit et vendredi.</periodOfCoverage>
+				<wind>Vent du nord-ouest à 15 noeuds virant au secteur nord de 10 à 15 vers midi vendredi.</wind>
+				<weatherVisibility/>
+				<airTemperature/>
+				<freezingSpray/>
+			</weatherCondition>
+			<statusStatement/>
+		</location>
+	</regularForecast>
+	<extendedForecast>
+		<dateTime name="Émis" zone="UTC" UTCOffset="0">
+			<year>2026</year>
+			<month name="décembre">12</month>
+			<day name="jeudi">31</day>
+			<hour>19</hour>
+			<minute>30</minute>
+			<timeStamp>202612311930</timeStamp>
+			<textSummary>jeudi 31 décembre 2026 19h30 UTC</textSummary>
+		</dateTime>
+		<dateTime name="Émis" zone="HNA" UTCOffset="-4">
+			<year>2026</year>
+			<month name="décembre">12</month>
+			<day name="jeudi">31</day>
+			<hour>15</hour>
+			<minute>30</minute>
+			<timeStamp>202612311530</timeStamp>
+			<textSummary>jeudi 31 décembre 2026 15h30 HNA</textSummary>
+		</dateTime>
+		<location>
+			<weatherCondition>
+				<forecastPeriod name="Samedi">Vent léger.</forecastPeriod>
+				<forecastPeriod name="Dimanche">Vent du nord-est à 15 noeuds augmentant du  nord-est à 25.</forecastPeriod>
+				<forecastPeriod name="Lundi">Vent du nord à 25 noeuds.</forecastPeriod>
+			</weatherCondition>
+			<statusStatement/>
+		</location>
+	</extendedForecast>
+	<waveForecast>
+		<dateTime name="Émis" zone="UTC" UTCOffset="0">
+			<year>2026</year>
+			<month name="décembre">12</month>
+			<day name="jeudi">31</day>
+			<hour>21</hour>
+			<minute>00</minute>
+			<timeStamp>202612312100</timeStamp>
+			<textSummary>jeudi 31 décembre 2026 21h00 UTC</textSummary>
+		</dateTime>
+		<dateTime name="Émis" zone="HNA" UTCOffset="-4">
+			<year>2026</year>
+			<month name="décembre">12</month>
+			<day name="jeudi">31</day>
+			<hour>17</hour>
+			<minute>00</minute>
+			<timeStamp>202612311700</timeStamp>
+			<textSummary>jeudi 31 décembre 2026 17h00 HNA</textSummary>
+		</dateTime>
+		<location>
+			<weatherCondition>
+				<periodOfCoverage>ce soir cette nuit et vendredi.</periodOfCoverage>
+				<textSummary>Mer de 1 à 2 mètres diminuant à 1 ou moins ce soir.</textSummary>
+			</weatherCondition>
+			<statusStatement/>
+		</location>
+	</waveForecast>
+</marineData>

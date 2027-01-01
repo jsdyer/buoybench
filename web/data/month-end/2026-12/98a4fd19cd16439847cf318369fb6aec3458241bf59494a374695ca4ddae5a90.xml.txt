@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<marineData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://dd.weather.gc.ca/marine_weather/schema/region.xsd">
+	<dateTime name="xmlCreation" zone="UTC" UTCOffset="0">
+		<year>2027</year>
+		<month name="January">01</month>
+		<day name="Friday">01</day>
+		<hour>00</hour>
+		<minute>56</minute>
+		<timeStamp>202701010056</timeStamp>
+		<textSummary>Friday January 01, 2027 at 00:56 UTC</textSummary>
+	</dateTime>
+	<dateTime name="xmlCreation" zone="AST" UTCOffset="-4">
+		<year>2026</year>
+		<month name="December">12</month>
+		<day name="Thursday">31</day>
+		<hour>20</hour>
+		<minute>56</minute>
+		<timeStamp>202612312056</timeStamp>
+		<textSummary>Thursday December 31, 2026 at 20:56 AST</textSummary>
+	</dateTime>
+	<area countryCode="CA" region="Atlantic Coast" subRegion="Maritimes">Halifax Harbour and Approaches</area>
+	<warnings/>
+	<regularForecast>
+		<dateTime name="Issued" zone="UTC" UTCOffset="0">
+			<year>2026</year>
+			<month name="December">12</month>
+			<day name="Friday">32</day>
+			<hour>00</hour>
+			<minute>00</minute>
+			<timeStamp>202612320000</timeStamp>
+			<textSummary>Friday December 32, 2026 at 00:00 UTC</textSummary>
+		</dateTime>
+		<dateTime name="Issued" zone="AST" UTCOffset="-4">
+			<year>2026</year>
+			<month name="December">12</month>
+			<day name="Thursday">31</day>
+			<hour>20</hour>
+			<minute>00</minute>
+			<timeStamp>202612312000</timeStamp>
+			<textSummary>Thursday December 31, 2026 at 20:00 AST</textSummary>
+		</dateTime>
+		<location>
+			<weatherCondition>
+				<periodOfCoverage>Tonight and Friday.</periodOfCoverage>
+				<wind>Wind light except northwest 15 knots in the Approaches late this evening. Wind light Friday.</wind>
+				<weatherVisibility>Scattered flurries or scattered showers this evening.</weatherVisibility>
+				<airTemperature>Temperatures near plus 1 tonight and Friday.</airTemperature>
+				<freezingSpray/>
+			</weatherCondition>
+			<statusStatement/>
+		</location>
+	</regularForecast>
+	<extendedForecast>
+		<dateTime name="Issued" zone="UTC" UTCOffset="0">
+			<year>2026</year>
+			<month name="December">12</month>
+			<day name="Thursday">31</day>
+			<hour>19</hour>
+			<minute>30</minute>
+			<timeStamp>202612311930</timeStamp>
+			<textSummary>Thursday December 31, 2026 at 19:30 UTC</textSummary>
+		</dateTime>
+		<dateTime name="Issued" zone="AST" UTCOffset="-4">
+			<year>2026</year>
+			<month name="December">12</month>
+			<day name="Thursday">31</day>
+			<hour>15</hour>
+			<minute>30</minute>
+			<timeStamp>202612311530</timeStamp>
+			<textSummary>Thursday December 31, 2026 at 15:30 AST</textSummary>
+		</dateTime>
+		<location>
+			<weatherCondition>
+				<forecastPeriod name="Saturday">Wind light.</forecastPeriod>
+				<forecastPeriod name="Sunday">Wind light becoming northeast 15  knots.</forecastPeriod>
+				<forecastPeriod name="Monday">Wind northeast 25 knots.</forecastPeriod>
+			</weatherCondition>
+			<statusStatement/>
+		</location>
+	</extendedForecast>
+	<waveForecast/>
+</marineData>

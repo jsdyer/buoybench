@@ -99,7 +99,7 @@ function render(data){
   refresh(pair.site,false);
   fallback=false;
   function visible(){
-    $('seas').hidden=location.hash.startsWith('#waves')||location.hash==='#observations';
+    $('seas').hidden=location.hash.startsWith('#waves')||location.hash.split('?')[0]==='#month-end'||location.hash==='#observations';
     if(location.hash==='#seas')$('seas').scrollIntoView({block:'start'});
   }
   window.addEventListener('hashchange',visible);

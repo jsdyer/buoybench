@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{DESCRIPTION}}"><title>Canadian Marine Buoy and Forecast Comparison · CoolCode</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}<meta name="application-name" content="{{TITLE}}">
 <link rel="canonical" href="https://coolcode.ca/buoybench/">
-<link rel="stylesheet" href="./seas.css"><script type="module" src="./seas.mjs"></script><script type="module" src="./waves.mjs"></script></head>
+<link rel="stylesheet" href="./seas.css"><script type="module" src="./seas.mjs"></script><script type="module" src="./waves.mjs"></script>
+<link rel="stylesheet" href="./month-end.css"><script type="module" src="./month-end.mjs"></script></head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a><header class="top"><a href="https://coolcode.ca/">CoolCode.ca</a><span>CANADIAN MARINE OBSERVATIONS</span><a href="{{SOURCE_URL}}">Source &amp; guide</a></header>
 <main id="main"><section class="hero">
  <div class="deck">
@@ -59,7 +60,28 @@
   <p><a href="./data/seas.json" download>Download the fixed observations</a> · <a id="sea-receipt">Full archived ledger</a></p>
  </details>
 </section>
-<nav class="modes" aria-label="Buoy Bench views"><a href="#observations">Buoy observations</a><a href="#waves">Wave accuracy</a></nav>
+<nav class="modes" aria-label="Buoy Bench views"><a href="#observations">Buoy observations</a><a href="#waves">Wave accuracy</a><a href="#month-end">Month-end XML</a></nav>
+<section id="month-end" class="workspace" aria-labelledby="month-title" hidden>
+ <p class="eyebrow">Marine forecasts · ECCC</p>
+ <h2 id="month-title">Month-end forecast archive</h2>
+ <p>December 32? We save the original XML when a forecast’s UTC issue date runs past the last day of the month.</p>
+ <div class="controls" id="month-filters" hidden>
+  <label>Month ending<select id="month-date"></select></label>
+  <label>Forecast area<select id="month-area"></select></label>
+  <label>XML language<select id="month-language"><option value="">Both languages</option><option value="en">English</option><option value="fr">French</option></select></label>
+ </div>
+ <div id="month-report" role="status" aria-atomic="true">
+  <strong id="month-summary">Loading month-end checks…</strong>
+  <div id="month-check" class="small"></div>
+ </div>
+ <details class="small">
+  <summary>What do we check?</summary>
+  <p>We sample English and French marine forecasts from Atlantic Canada and the Strait of Georgia from 21:00 UTC on the last day of the month to 12:00 UTC the next day. Coverage is limited to the editions we can retrieve.</p>
+  <p>Compare the UTC value in each file with the time calculated from its local stamp and offset. We leave the original bytes unchanged. Source links can expire. <a href="./data/month-end/index.json">Download the index with SHA-256 checksums</a>.</p>
+  <p>Data from Environment and Climate Change Canada under the <a href="https://eccc-msc.github.io/open-data/licence/readme_en/">ECCC Data Server End-use Licence</a>. For navigation, use <a href="https://weather.gc.ca/marine/">official forecasts</a>.</p>
+ </details>
+ <div id="month-files"></div>
+</section>
 <section id="waves" class="workspace" hidden>
  <p class="eyebrow">Atlantic and Pacific · Significant wave height</p>
  <h2>How far off were the waves?</h2>
@@ -115,7 +137,7 @@
 </div><p class="small">Each point is an actual source observation. Lines break at missing readings or gaps over three hours. Wind is a 10-minute mean; wave height is significant wave height over 20 minutes.</p></div>
 <div class="actions"><button id="save">Save receipt JSON</button><button id="export" class="secondary">Export observations CSV</button><label class="file-button" for="import">Import a saved receipt<input type="file" id="import" accept=".json,application/json"></label></div>
 </section>
-<section class="forecast-area" aria-labelledby="forecast-title"><div class="section-title"><div><p class="eyebrow">Forecasts, with a memory</p><h2 id="forecast-title">What was expected?</h2></div><div><label for="forecast">Retained forecast edition</label><select id="forecast"></select></div></div><p class="context">Marine forecasts cover an area. A buoy measures one point within or near that area. Read them together to investigate conditions; this is not an automated forecast accuracy score.</p><div class="forecast-grid"><article id="forecast-text" class="forecast-card"></article><aside class="outcome"><p class="eyebrow">Observed after we saved it</p><h3 id="outcome-title">Waiting for later observations</h3><div id="outcome"></div><p class="small">This only counts observations made after the forecast was first captured by Buoy Bench. A forecast retrieved after its issue time cannot establish what the app knew beforehand. Narrative periods remain as the provider wrote them.</p></aside></div></section>
+<section class="forecast-area" aria-labelledby="forecast-title"><div class="section-title"><div><p class="eyebrow">Forecasts, with a memory</p><h2 id="forecast-title">What was expected?</h2></div><div><label for="forecast">Retained forecast edition</label><select id="forecast"></select></div></div><p class="context">Marine forecasts cover an area. A buoy measures one point within or near that area. Read them together to investigate conditions; this is not an automated forecast accuracy score. <a href="#month-end">Browse the month-end XML archive</a>.</p><div class="forecast-grid"><article id="forecast-text" class="forecast-card"></article><aside class="outcome"><p class="eyebrow">Observed after we saved it</p><h3 id="outcome-title">Waiting for later observations</h3><div id="outcome"></div><p class="small">This only counts observations made after the forecast was first captured by Buoy Bench. A forecast retrieved after its issue time cannot establish what the app knew beforehand. Narrative periods remain as the provider wrote them.</p></aside></div></section>
 <section class="table-section"><details><summary>Inspect the observation records</summary><div class="table-wrap"><table><thead><tr><th>Observed (UTC)</th><th>Mean wind (kn)</th><th>Wave height (m)</th><th>Water (°C)</th><th>Source</th></tr></thead><tbody id="rows"></tbody></table></div><p class="small">Showing the newest 200 records for the selected buoy and window. CSV includes every matching record.</p></details></section>
 </div><section class="method"><h2>Keep the timing honest.</h2><div><h3>Measured, issued, captured</h3><p>Observation time is when the buoy measured conditions. Forecast issue time comes from ECCC. Capture time is when this project retrieved the record. Select an older capture to see the evidence available then.</p><h3>Make the bench your own</h3><p>The station watchlist and forecast-area mappings are editable in <code>web/config.json</code>. Add another buoy, run the refresh workflow and it appears here. Older retained stations remain available. <a href="https://github.com/jsdyer/buoybench#expand-or-customize">Customization instructions</a>.</p><h3>Source and limits</h3><p>Data Source: Environment and Climate Change Canada. Contains information licenced under the <a href="https://eccc-msc.github.io/open-data/licence/readme_en/">Data Server End-use Licence of ECCC</a>. Observations are provisional. Missing or non-passing QA measurements appear as gaps. This research record is not a navigation or warning service; check <a href="https://weather.gc.ca/marine/">current official marine forecasts and warnings</a> before heading out.</p><p>Scheduled collection is requested every six hours. Captures can be delayed or missed; the displayed dates are authoritative. The page loads published files from CoolCode. Searches and imports stay in this tab; imported receipts are not uploaded or stored automatically.</p><p><a href="https://eccc-msc.github.io/open-data/msc-data/obs_station/readme_obs_insitu_swobdatamart_en/">Observation documentation</a> · <a href="https://eccc-msc.github.io/open-data/msc-data/marine-weather/readme_marine-weather-datamart_en/">Forecast documentation</a></p></div></section>
 <noscript><p>This explorer needs JavaScript. <a href="./data/ledger.json">Download the retained data</a> or visit the official sources above.</p></noscript></main><footer><a href="https://coolcode.ca/">CoolCode.ca</a><nav aria-label="Related tools"><a href="https://coolcode.ca/riverpulse/">River Pulse</a><a href="https://coolcode.ca/tide-and-dark/">Tide &amp; Dark</a></nav>{{ISSUE_LINK}}</footer></body></html>

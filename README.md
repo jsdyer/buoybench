@@ -76,6 +76,16 @@ Other invalid timestamps cause just that file to be skipped. The selected captur
 
 Observations are provisional. Values with a provider `qa_summary` other than `100` are excluded from comparison and the quality code is retained. Fields without a supplied summary are not represented as provider-certified. Missing and unavailable fields stay null. Original units are validated before conversion. Buoys can be seasonal, offline or geographically unrepresentative of an entire forecast area. Forecast text is retained for research; this is not a navigation, current-warning or safety service.
 
+## [Month-end XML archive](https://coolcode.ca/buoybench/#month-end)
+
+The regular six-hour refresh also inspects the UTC issue dates of regular, wave and extended forecasts. It follows the 21 areas in the December 2026 sample (20 Atlantic areas and the Strait of Georgia), in English and French. The [archive](web/data/month-end/index.json) starts with the 42 affected originals recovered from that sample. The November incident predates this archive.
+
+The first run after midnight UTC looks back at the previous evening. Through day 1 it checks for new editions in the Datamart folders from 21:00 UTC on the final day through 11:59 UTC the following day, including superseded editions still listed. For February 28, 2027 this covers 17:00 AST on February 28 to just before 08:00 AST on March 1. A valid February 29 in a leap year is accepted.
+
+On day 2 the collector rechecks the listings and marks coverage complete if every listed edition in scope was checked, all directories were readable and both languages were represented for each area. Gaps are retried through day 7 UTC and recorded in each month's `audit.json`. These checks describe the files available from ECCC during collection. An edition removed before collection could be missed.
+
+A UTC day beyond the month's last day triggers a byte-for-byte save, even when a local conversion cannot be confirmed. Each entry records its source URL, original timestamp, any corroborating local time and offset, and SHA-256 digest. Git retains the files under `web/data/month-end/YYYY-MM/` outside the rolling 90-day ledger. The `.xml.txt` suffix serves them as plain text. **Download XML** restores the original filename without rewriting the contents.
+
 ## Expand or customize
 
 Edit **`web/config.json`**. Presets are a watchlist, not an application limit. Add a station using the extended 5–7 digit identifier from the Datamart marine directory. Example additional station:

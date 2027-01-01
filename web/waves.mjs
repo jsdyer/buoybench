@@ -5,10 +5,14 @@ const clock=t=>t.slice(0,16).replace('T',' ')+' UTC';
 const metres=n=>n===null?'—':n.toFixed(2)+' m';
 let archive;
 function view(){
-  const active=location.hash.split('?')[0]==='#waves';
-  $('observations').hidden=active;
+  const mode=location.hash.split('?')[0];
+  const active=mode==='#waves';
+  const month=mode==='#month-end';
+  $('observations').hidden=active||month;
   $('waves').hidden=!active;
-  document.querySelectorAll('.modes a').forEach((a,i)=>a.setAttribute('aria-current',active===Boolean(i)?'page':'false'));
+  $('month-end').hidden=!month;
+  const selected=active||month?mode:'#observations';
+  document.querySelectorAll('.modes a').forEach(a=>a.setAttribute('aria-current',a.hash===selected?'page':'false'));
   if(!active||!archive)return;
   const values=new URLSearchParams(location.hash.split('?')[1]);
   for(const name of ['buoy','month','cycle','lead']){

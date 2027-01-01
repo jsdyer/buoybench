@@ -1,5 +1,6 @@
 """Exercise the built starter at a project subpath in Chromium."""
 from functools import partial
+from hashlib import sha256
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import json
@@ -14,6 +15,57 @@ ROOT = Path(__file__).resolve().parents[1]
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
+
+
+def check_month_end(page, root):
+    # Model a non-leap February, a clean January and an empty incomplete month.
+    original = b'<marineData><timeStamp>202702290000</timeStamp></marineData>\r\n'
+    archive = root / 'example-tool/data/month-end'
+    digest = sha256(original).hexdigest()
+    relative = '2027-02/' + digest + '.xml.txt'
+    (archive / relative).parent.mkdir(exist_ok=True, parents=True)
+    (archive / relative).write_bytes(original)
+    name = '20270228T235135.005Z_MSC_MarineWeather_m0000011_en.xml'
+    item = dict(areaId='m0000011', area='Lurcher', language='en', domain='atlantic',
+                path=relative, savedAt='2027-03-01T00:20:01Z', sha256=digest,
+                source='https://dd.weather.gc.ca/20270228/WXO-DD/marine_weather/atlantic/23/' + name,
+                issues=[dict(section='regularForecast', rawUtc='202702290000',
+                             local='202702282000', zone='AST', utcOffset='-4',
+                             resolvedUtc='2027-03-01T00:00:00Z')])
+    reports = [
+        dict(month='2027-02', lastDay='2027-02-28', checkedAt='2027-03-01T08:00:00Z',
+             status='checking', checked=5, pending=1, files=[item]),
+        dict(month='2027-01', lastDay='2027-01-31', checkedAt='2027-02-02T00:00:00Z',
+             status='complete', checked=42, pending=0, files=[]),
+        dict(month='2026-12', lastDay='2026-12-31', checkedAt='2027-01-02T00:00:00Z',
+             status='partial', checked=0, pending=42, files=[]),
+    ]
+    (archive / 'index.json').write_text(json.dumps(dict(months=reports)))
+    page.set_viewport_size({'width': 320, 'height': 844})
+    page.click('.modes a[href="#month-end"]')
+    page.locator('#month-files a[download]').wait_for(timeout=4000)
+    assert not page.is_visible('#observations') and not page.is_visible('#waves')
+    assert page.locator('.modes a[aria-current="page"]').get_attribute('href') == '#month-end'
+    assert '2027-02-29 00:00' in page.inner_text('#month-files')
+    assert '2027-03-01 00:00' in page.inner_text('#month-files')
+    page.click('#month-files summary')
+    assert digest in page.inner_text('#month-files')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    with page.expect_download() as saved:
+        page.click('#month-files a[download]')
+    assert saved.value.suggested_filename == name and saved.value.path().read_bytes() == original
+    page.select_option('#month-language','fr')
+    assert 'No files match' in page.inner_text('#month-files')
+    page.select_option('#month-date','2027-01')
+    assert 'Check complete' in page.inner_text('#month-report')
+    assert 'No invalid UTC dates' in page.inner_text('#month-files')
+    page.select_option('#month-date','2026-12')
+    assert 'Partial coverage' in page.inner_text('#month-report')
+    assert 'No invalid UTC dates' not in page.inner_text('#month-files')
+    page.reload()
+    page.locator('#month-files a[download]').wait_for(timeout=4000)
+    page.click('.modes a[href="#observations"]')
+    page.locator('#station').wait_for(timeout=4000)
 
 
 def main():
@@ -125,6 +177,7 @@ def main():
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 page.select_option('#station','4600146')
                 assert 'skipped a forecast' not in page.inner_text('#status')
+                check_month_end(page, Path(temporary))
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: buoy comparison, metric selection, receipt download and mobile layout")

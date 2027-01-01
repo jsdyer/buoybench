@@ -1,0 +1,35 @@
+// Preserve the day exactly as ECCC wrote it. Date normalization could hide the defect.
+export function stamp(raw){
+  return String(raw||'Unavailable').replace(/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)?$/,
+    (_,year,month,day,hour,minute,second)=>`${year}-${month}-${day} ${hour}:${minute}${second?':'+second:''}`);
+}
+
+export function fileLinks(month,file){
+  const match=/^https:\/\/dd\.weather\.gc\.ca\/\d{8}\/WXO-DD\/marine_weather\/(atlantic|pacific)\/\d\d\/(\d{8}T\d{6}(?:\.\d+)?Z_MSC_MarineWeather_(m\d{7})_(en|fr)\.xml)$/.exec(file.source);
+  if(!match||match[1]!==file.domain||match[3]!==file.areaId||match[4]!==file.language)return null;
+  if(!/^\d{4}-\d\d$/.test(month)||!/^[a-f0-9]{64}$/.test(file.sha256)||
+     file.path!==`${month}/${file.sha256}.xml.txt`)return null;
+  return {href:'./data/month-end/'+file.path,name:match[2],source:file.source};
+}
+
+const count=(n,label)=>`${n} ${label}${n===1?'':'s'}`;
+
+// Pair the two languages by area ID even where ECCC translates the name.
+export function areaNames(files){
+  const names=new Map();
+  for(const f of files)if(f.language==='en'||!names.has(f.areaId))names.set(f.areaId,f.area);
+  return new Map([...names].sort((a,b)=>a[1].localeCompare(b[1],'en')));
+}
+
+export function report(month,area='',language=''){
+  const names=areaNames(month.files);
+  const files=month.files.filter(f=>(!area||area===f.areaId)&&(!language||language===f.language))
+    .sort((a,b)=>names.get(a.areaId).localeCompare(names.get(b.areaId),'en')||
+      a.language.localeCompare(b.language)||a.source.localeCompare(b.source));
+  const summary=`${count(month.checked,'XML file')} checked · ${month.files.length} affected across ${count(names.size,'area')}`;
+  const state=month.status==='checking'?'Check in progress':
+    month.status==='complete'&&!month.pending?'Check complete':'Partial coverage';
+  const pending=month.pending?` · ${count(month.pending,'coverage gap')}`:'';
+  const shown=area||language?` · Showing ${count(files.length,'file')}`:'';
+  return {files,summary,detail:`${state}${pending} · Last check ${month.checkedAt.replace('T',' ').replace('Z',' UTC')}${shown}`};
+}

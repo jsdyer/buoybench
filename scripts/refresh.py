@@ -97,10 +97,10 @@ def compact_time(raw):
  if not re.fullmatch(r'[0-9]{12}',raw or ''):raise ValueError('Expected YYYYMMDDHHMM')
  return datetime.strptime(raw,'%Y%m%d%H%M')
 
-def month_end_time(parent,raw):
+def month_end_time(parent,raw,name='Issued'):
  """Use independent local evidence only for a one-day UTC month overflow."""
  if not re.fullmatch(r'[0-9]{12}',raw or ''):return None
- local=[e for e in parent.findall('dateTime') if e.get('name')=='Issued' and e.get('zone') and e.get('zone')!='UTC']
+ local=[e for e in parent.findall('dateTime') if e.get('name')==name and e.get('zone') and e.get('zone')!='UTC']
  if len(local)!=1:return None
  e=local[0]
  offset=e.get('UTCOffset','')
@@ -206,9 +206,11 @@ def refresh(config_path=ROOT/'web/config.json',output=ROOT/'web/data/ledger.json
      matches=[x for x in files if '_'+area_id+'_en.xml' in x]
      if matches:forecast_files[area_id]=base+hour+matches[-1];pending.remove(area_id)
   if pending:raise ValueError('No forecast available for '+', '.join(sorted(pending)))
+ samples={}
  for f in c['forecasts']:
   url=forecast_files[f['id']]
-  try:record=parse_forecast(fetch(url),f,url,now_iso())
+  samples[url]=fetch(url)
+  try:record=parse_forecast(samples[url],f,url,now_iso())
   except SourceDateError as exc:
    log_issue(url,areaId=f['id'],action='skipped',field=exc.field,value=exc.value)
    continue
@@ -232,5 +234,7 @@ def refresh(config_path=ROOT/'web/config.json',output=ROOT/'web/data/ledger.json
  if output==ROOT/"web/data/ledger.json":
   from waves import update
   update(output.parent/"waves.json", ledger, c)
+  from month_end import scan
+  scan(output.parent/"month-end",datetime.now(timezone.utc),samples=samples)
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--config',type=Path,default=ROOT/'web/config.json');p.add_argument('--output',type=Path,default=ROOT/'web/data/ledger.json');a=p.parse_args();refresh(a.config,a.output)

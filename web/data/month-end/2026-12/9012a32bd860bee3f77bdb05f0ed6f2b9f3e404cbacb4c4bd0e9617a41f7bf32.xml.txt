@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<marineData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://dd.weather.gc.ca/marine_weather/schema/region.xsd">
+	<dateTime name="xmlCreation" zone="UTC" UTCOffset="0">
+		<year>2027</year>
+		<month name="January">01</month>
+		<day name="Friday">01</day>
+		<hour>04</hour>
+		<minute>28</minute>
+		<timeStamp>202701010428</timeStamp>
+		<textSummary>Friday January 01, 2027 at 04:28 UTC</textSummary>
+	</dateTime>
+	<dateTime name="xmlCreation" zone="PCT" UTCOffset="-7">
+		<year>2026</year>
+		<month name="December">12</month>
+		<day name="Thursday">31</day>
+		<hour>21</hour>
+		<minute>28</minute>
+		<timeStamp>202612312128</timeStamp>
+		<textSummary>Thursday December 31, 2026 at 21:28 PCT</textSummary>
+	</dateTime>
+	<area countryCode="CA" region="Pacific Coast" subRegion="Georgia Basin">Strait of Georgia</area>
+	<warnings/>
+	<regularForecast>
+		<dateTime name="Issued" zone="UTC" UTCOffset="0">
+			<year>2026</year>
+			<month name="December">12</month>
+			<day name="Friday">32</day>
+			<hour>04</hour>
+			<minute>30</minute>
+			<timeStamp>202612320430</timeStamp>
+			<textSummary>Friday December 32, 2026 at 04:30 UTC</textSummary>
+		</dateTime>
+		<dateTime name="Issued" zone="PCT" UTCOffset="-7">
+			<year>2026</year>
+			<month name="December">12</month>
+			<day name="Thursday">31</day>
+			<hour>21</hour>
+			<minute>30</minute>
+			<timeStamp>202612312130</timeStamp>
+			<textSummary>Thursday December 31, 2026 at 21:30 PCT</textSummary>
+		</dateTime>
+		<location name="Strait of Georgia - north of Nanaimo">
+			<weatherCondition>
+				<periodOfCoverage>Tonight and Friday.</periodOfCoverage>
+				<wind>Wind southeast 15 to 25 knots tonight and Friday.</wind>
+				<weatherVisibility>Showers ending overnight.</weatherVisibility>
+				<airTemperature/>
+				<freezingSpray/>
+			</weatherCondition>
+			<statusStatement/>
+		</location>
+		<location name="Strait of Georgia - south of Nanaimo">
+			<weatherCondition>
+				<periodOfCoverage>Tonight and Friday.</periodOfCoverage>
+				<wind>Wind east 15 to 20 knots veering to southeast 15 to 25 early Friday morning then diminishing to southeast 5 to 15 early Friday evening.</wind>
+				<weatherVisibility/>
+				<airTemperature/>
+				<freezingSpray/>
+			</weatherCondition>
+			<statusStatement/>
+		</location>
+	</regularForecast>
+	<extendedForecast>
+		<dateTime name="Issued" zone="UTC" UTCOffset="0">
+			<year>2026</year>
+			<month name="December">12</month>
+			<day name="Thursday">31</day>
+			<hour>23</hour>
+			<minute>00</minute>
+			<timeStamp>202612312300</timeStamp>
+			<textSummary>Thursday December 31, 2026 at 23:00 UTC</textSummary>
+		</dateTime>
+		<dateTime name="Issued" zone="PCT" UTCOffset="-7">
+			<year>2026</year>
+			<month name="December">12</month>
+			<day name="Thursday">31</day>
+			<hour>16</hour>
+			<minute>00</minute>
+			<timeStamp>202612311600</timeStamp>
+			<textSummary>Thursday December 31, 2026 at 16:00 PCT</textSummary>
+		</dateTime>
+		<location>
+			<weatherCondition>
+				<forecastPeriod name="Saturday">Wind variable 5 to 15 knots becoming east 10  in the morning then increasing to southeast 15 to 25 in the afternoon.</forecastPeriod>
+				<forecastPeriod name="Sunday">Wind southeast 20 to 30 knots diminishing to  southeast 10 to 20 late in the day.</forecastPeriod>
+				<forecastPeriod name="Monday">Wind southeast 10 to 20 knots increasing to  southeast 20 to 30.</forecastPeriod>
+			</weatherCondition>
+			<statusStatement/>
+		</location>
+	</extendedForecast>
+	<waveForecast/>
+</marineData>
