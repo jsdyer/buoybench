@@ -1,7 +1,7 @@
 {
-  "retrieved_at": "2027-01-01T07:46:41Z",
+  "retrieved_at": "2027-01-01T08:48:12Z",
   "stations": 4,
-  "observations": 3860,
+  "observations": 3864,
   "forecasts": 464,
   "dateIssues": [
     {
@@ -14,28 +14,6 @@
       "zone": "PCT",
       "utcOffset": "-7",
       "resolvedUtc": "2027-01-01T04:30:00Z"
-    },
-    {
-      "source": "https://dd.weather.gc.ca/20261231/WXO-DD/marine_weather/atlantic/23/20261231T235129.630Z_MSC_MarineWeather_m0000046_en.xml",
-      "areaId": "m0000046",
-      "action": "local-offset",
-      "section": "regularForecast",
-      "rawUtc": "202612320000",
-      "local": "202612312000",
-      "zone": "AST",
-      "utcOffset": "-4",
-      "resolvedUtc": "2027-01-01T00:00:00Z"
-    },
-    {
-      "source": "https://dd.weather.gc.ca/20270101/WXO-DD/marine_weather/atlantic/01/20270101T005649.827Z_MSC_MarineWeather_m0000053_en.xml",
-      "areaId": "m0000053",
-      "action": "local-offset",
-      "section": "regularForecast",
-      "rawUtc": "202612320000",
-      "local": "202612312000",
-      "zone": "AST",
-      "utcOffset": "-4",
-      "resolvedUtc": "2027-01-01T00:00:00Z"
     }
   ]
 }
