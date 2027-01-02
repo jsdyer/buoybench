@@ -1,6 +1,22 @@
 {
-  "retrieved_at": "2027-01-01T19:53:35Z",
+  "retrieved_at": "2027-01-02T02:18:56Z",
   "stations": 4,
-  "observations": 3908,
-  "forecasts": 470
+  "observations": 3936,
+  "forecasts": 471,
+  "dateIssues": [
+    {
+      "source": "https://dd.weather.gc.ca/20270101/WXO-DD/marine_weather/atlantic/23/20270101T235155.199Z_MSC_MarineWeather_m0000053_en.xml",
+      "areaId": "m0000053",
+      "action": "skipped",
+      "field": "regularForecast.Issued",
+      "value": "20270120000"
+    },
+    {
+      "source": "https://dd.weather.gc.ca/20270101/WXO-DD/marine_weather/atlantic/23/20270101T235135.199Z_MSC_MarineWeather_m0000046_en.xml",
+      "areaId": "m0000046",
+      "action": "skipped",
+      "field": "regularForecast.Issued",
+      "value": "20270120000"
+    }
+  ]
 }
